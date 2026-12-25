@@ -1,0 +1,100 @@
+// Rechenkern ohne Bezug zur Oberfläche. Monate zählen von 0 bis 11.
+export const tage = (jahr, monat) => new Date(Date.UTC(jahr, monat + 1, 0)).getUTCDate();
+
+// Übernachtungsgäste je 100 Einwohner an einem durchschnittlichen Tag.
+export const gaesteJe100 = (naechte, einwohner, anzahlTage) => (einwohner > 0 ? naechte / anzahlTage / einwohner * 100 : null);
+
+// Führt die Quellen je Gebiet zusammen. NUTS 2 hat amtliche Monatswerte. Für NUTS 3 gibt es nur
+// Jahreswerte, sie werden nach dem Monatsverlauf der übergeordneten Region verteilt (Schätzung).
+export function verbinde({ gebiete, monat, jahr, einwohner, klima, plattformen, monatsjahr }) {
+  const nach = (liste, feld) => new Map(liste.map(e => [e.g, feld ? e[feld] : e]));
+  const m = nach(monat, "n"), j = nach(jahr), ew = nach(einwohner, "n"), w = nach(klima, "w"), p = nach(plattformen, "n");
+  const kinder = {};
+  for (const e of jahr) kinder[e.g.slice(0, 4)] = (kinder[e.g.slice(0, 4)] ?? 0) + 1;
+  const ergebnis = new Map();
+  for (const ort of gebiete) {
+    const region = ort.g.slice(0, 4), verlauf = m.get(region), kreis = ort.g.length === 5, einw = ew.get(ort.g);
+    if (!verlauf || !einw) continue;
+    const summe = verlauf.reduce((a, b) => a + b, 0), naechte = kreis ? j.get(ort.g)?.n : summe;
+    if (naechte === undefined || !summe) continue;
+    ergebnis.set(ort.g, {
+      ...ort, naechte, vorjahr: kreis ? j.get(ort.g).v : undefined, einwohner: einw, waerme: w.get(ort.g), plattform: p.get(ort.g),
+      geschaetzt: kreis && kinder[region] > 1,
+      gaeste: verlauf.map((n, i) => gaesteJe100(naechte * n / summe, einw, tage(monatsjahr, i))),
+    });
+  }
+  return ergebnis;
+}
+
+export function quantil(werte, anteil) {
+  const s = [...werte].sort((a, b) => a - b), i = (s.length - 1) * anteil, u = Math.floor(i);
+  return s[u] + ((s[u + 1] ?? s[u]) - s[u]) * (i - u);
+}
+
+export const kreise = daten => [...daten.values()].filter(e => e.g.length === 5);
+
+// Grenzen der Stufen aus allen Kreisen und Monaten.
+export const grenzen = (daten, anteile) => {
+  const alle = kreise(daten).flatMap(e => e.gaeste);
+  return anteile.map(a => quantil(alle, a));
+};
+export const stufe = (wert, grenze) => grenze.filter(g => wert >= g).length;
+
+// Anteil der Kreise mit weniger Gästen je Einwohner im selben Monat, in Prozent.
+export function vollerAls(daten, wert, monat) {
+  const alle = kreise(daten);
+  return Math.floor(alle.filter(e => e.gaeste[monat] < wert).length / alle.length * 100);
+}
+
+export function kilometer(a, b) {
+  const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a.lon) * r / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+
+// Der leerste ähnlich warme Monat. Gibt es keinen, der wärmste unter den spürbar leereren, dann mit
+// kuehler: true. Im Winterhalbjahr entscheidet oft der Schnee, dazu gibt es hier keine Daten: null.
+export function bessererMonat(ort, monat, { waermeMonat, leerer }) {
+  const sommerhalbjahr = m => m >= 3 && m <= 9;
+  if (!ort.waerme || !sommerhalbjahr(monat)) return null;
+  const abstand = m => Math.abs(ort.waerme[m] - ort.waerme[monat]);
+  const ruhiger = ort.gaeste.map((gaeste, m) => ({ monat: m, gaeste }))
+    .filter(e => e.monat !== monat && sommerhalbjahr(e.monat) && e.gaeste <= ort.gaeste[monat] * leerer);
+  const aehnlich = ruhiger.filter(e => abstand(e.monat) <= waermeMonat).sort((a, b) => a.gaeste - b.gaeste)[0];
+  if (aehnlich) return { ...aehnlich, kuehler: false };
+  const naechster = ruhiger.filter(e => ort.waerme[e.monat] < ort.waerme[monat]).sort((a, b) => abstand(a.monat) - abstand(b.monat))[0];
+  return naechster ? { ...naechster, kuehler: true } : null;
+}
+
+// Ruhigere Kreise in der Nähe: gleiche Lage (Meer, Binnenland oder Großstadt), ähnliche Wärme im Monat und übers Jahr,
+// höchstens halb so viele Gäste, aber touristisch erschlossen. Höchstens einer je Region.
+export function alternativen(daten, ort, monat, { waermeOrt, halb, mindestNaechte, umkreis, grossstadt, anzahl }) {
+  const inseln = !ort.waerme; // Ohne Klimadaten nur innerhalb derselben Inselgruppe.
+  // Ganze Regionen (NUTS 2) können beides haben, Küste und Binnenland. Dann zählt nur die Wärme.
+  const amMeer = ort.g.length === 5 ? Boolean(ort.meer) : undefined;
+  const jahresabstand = e => e.waerme.reduce((s, w, i) => s + Math.abs(w - ort.waerme[i]), 0) / 12;
+  const treffer = kreise(daten).filter(e =>
+    e.g !== ort.g && Boolean(e.stadt) === Boolean(ort.stadt) && (ort.stadt ? e.einwohner >= grossstadt : amMeer === undefined || Boolean(e.meer) === amMeer)
+    && e.gaeste[monat] <= ort.gaeste[monat] * halb && e.naechte / e.einwohner >= mindestNaechte
+    && (inseln ? ort.g.length === 5 && e.g.slice(0, 4) === ort.g.slice(0, 4)
+      : e.waerme && Math.abs(e.waerme[monat] - ort.waerme[monat]) <= waermeOrt && jahresabstand(e) <= waermeOrt))
+    .map(e => ({ ...e, km: kilometer(ort, e) })).filter(e => e.km <= umkreis).sort((a, b) => a.km - b.km);
+  const regionen = new Set();
+  return treffer.filter(e => inseln || (!regionen.has(e.g.slice(0, 4)) && regionen.add(e.g.slice(0, 4)))).slice(0, anzahl);
+}
+
+export const ohneAkzente = t => t.toLowerCase().replaceAll("ß", "ss").replaceAll("ł", "l").replaceAll("ø", "o").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+
+// Treffer am Wortanfang. Bekannte Urlaubsziele stehen vor Regionen, Regionen vor Gemeinden,
+// bei Gleichstand entscheidet, wie viele Übernachtungen je Einwohner das Gebiet hat.
+export function suche(verzeichnis, text, anzahl = 7) {
+  const t = ohneAkzente(text);
+  if (t.length < 2) return [];
+  const treffer = [];
+  for (const e of verzeichnis) {
+    const rang = e.s === t ? 0 : e.s.startsWith(t) ? 1 : e.s.includes(` ${t}`) ? 2 : -1;
+    if (rang >= 0) treffer.push({ e, rang: rang * 3 + e.art });
+  }
+  const gesehen = new Set();
+  return treffer.sort((a, b) => a.rang - b.rang || (b.e.dichte ?? 0) - (a.e.dichte ?? 0)).map(x => x.e)
+    .filter(e => !gesehen.has(`${e.n}${e.g}`) && gesehen.add(`${e.n}${e.g}`)).slice(0, anzahl);
+}

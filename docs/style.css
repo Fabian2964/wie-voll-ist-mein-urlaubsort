@@ -1,0 +1,102 @@
+:root{color-scheme:light dark;--bg:#f2f2f7;--karte:#fff;--text:#000;--grau:#636366;--linie:#d1d1d6;--blau:#0066cc;--rot:#c5221f;--gruen:#1d7a33;--feld:#e5e5ea;--aktiv:#fff;--land:#e9e9ee;--s0:#eba566;--s1:#dd7f2f;--s2:#bd5b12;--s3:#92400a;--s4:#5f2703}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--karte:#1c1c1e;--text:#fff;--grau:#aeaeb2;--linie:#38383a;--blau:#409cff;--rot:#ff6961;--gruen:#30d158;--feld:#2c2c2e;--aktiv:#636366;--land:#2c2c2e;--s0:#7a4218;--s1:#a65a1f;--s2:#d67a2c;--s3:#f5a355;--s4:#ffd6a8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:clamp(30px,6vw,48px);letter-spacing:-.02em;line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:0}
+h3{font-size:15px;margin:16px 16px 4px}
+p{margin:0}
+header p{font-size:19px;color:var(--grau);max-width:46ch}
+.grau,.hinweis{color:var(--grau)}
+.hinweis{font-size:13px}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blau)}
+:focus-visible,.segment input:focus-visible+span,.balken input:focus-visible+span{outline:3px solid var(--blau);outline-offset:2px}
+
+form{margin:24px 0 16px}
+form>label{display:block;font-weight:600;margin:0 0 8px}
+.feld{position:relative;max-width:560px}
+#ort{width:100%;min-height:56px;padding:0 18px;font:inherit;font-size:20px;color:var(--text);background:var(--karte);border:1px solid var(--grau);border-radius:14px}
+#ort::placeholder{color:var(--grau);opacity:1}
+#vorschlaege{position:absolute;z-index:5;inset:62px 0 auto;margin:0;padding:6px;list-style:none;background:var(--karte);border:1px solid var(--linie);border-radius:14px;box-shadow:0 12px 32px rgb(0 0 0/.2)}
+#vorschlaege li{min-height:48px;padding:5px 12px;border-radius:9px;cursor:pointer;line-height:1.25}
+#vorschlaege li[aria-selected=true],#vorschlaege li:hover{background:var(--feld)}
+#vorschlaege small{display:block;color:var(--grau);font-size:13px}
+#suchhinweis:not(:empty){margin-top:8px}
+.beliebt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.beliebt button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--karte);color:var(--blau)}
+.beliebt button[aria-pressed=true]{background:var(--blau);color:var(--karte)}
+
+.spalten{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+@media (min-width:820px){.spalten{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.karte,details{background:var(--karte);border-radius:18px}
+.karte{padding:20px}
+.karte>h2+*{margin-top:6px}
+.warnung{margin:16px 0;color:var(--rot);font-weight:600}
+.kopf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ergebnis{display:flex;flex-direction:column}
+.ergebnis h2{font-size:26px}
+.gross{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:10px 0 4px}
+#wert{font-size:76px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stufe{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.stufe::before,.punkt{content:"";width:14px;height:14px;border-radius:50%;background:var(--farbe);flex:none}
+.f0{--farbe:var(--s0)}.f1{--farbe:var(--s1)}.f2{--farbe:var(--s2)}.f3{--farbe:var(--s3)}.f4{--farbe:var(--s4)}
+#rang{margin-top:6px}
+
+fieldset{border:0;margin:auto 0 0;padding:20px 0 0;min-width:0}
+legend{font-size:13px;color:var(--grau);padding:20px 0 0}
+.balken{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;height:210px}
+.balken label{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;cursor:pointer;text-align:center}
+.balken input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.balken .zahl{font-size:13px;font-variant-numeric:tabular-nums;color:var(--grau);line-height:1.5}
+.balken i{display:block;min-height:2px;margin:0 12%;border-radius:4px 4px 0 0;background:var(--farbe);}
+.balken span{display:block;font-size:13px;min-height:30px;line-height:30px;border-radius:8px}
+.balken label:hover span:last-child{background:var(--feld)}
+.balken input:checked~.zahl{color:var(--text);font-weight:700}
+.balken input:checked~span:last-child{background:var(--text);color:var(--karte);font-weight:600}
+.balken input:focus-visible~span:last-child{outline:3px solid var(--blau);outline-offset:2px}
+#schaetzung{margin-top:10px}
+
+.segment{display:flex;background:var(--feld);border-radius:10px;padding:2px}
+.segment label{position:relative}
+.segment input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.segment span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:8px;font-size:15px}
+.segment input:checked+span{background:var(--aktiv);font-weight:600}
+.kartenteil{position:relative}
+#karte{display:block;width:100%;aspect-ratio:814/866;touch-action:manipulation}
+#karte .land{fill:var(--land)}
+#karte .kasten{fill:none;stroke:var(--linie)}
+#karte text{fill:var(--grau)}
+#karte circle{cursor:pointer}
+#karte .f0{fill:var(--s0)}#karte .f1{fill:var(--s1)}#karte .f2{fill:var(--s2)}#karte .f3{fill:var(--s3)}#karte .f4{fill:var(--s4)}
+#karte .ring{fill:none;stroke:var(--blau);pointer-events:none}
+.tipp{position:absolute;pointer-events:none;background:var(--text);color:var(--karte);font-size:13px;padding:5px 10px;border-radius:8px;max-width:220px;transform:translate(-50%,calc(-100% - 12px));z-index:3}
+.legende{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--grau)}
+.legende li{display:flex;align-items:center;gap:6px}
+.legende .punkt{width:11px;height:11px}
+
+.liste{list-style:none;margin:8px 0 0;padding:0}
+.liste li+li{border-top:1px solid var(--linie)}
+.liste button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;width:100%;min-height:56px;padding:8px 0;align-items:center;text-align:left;background:none;border:0}
+.liste button:hover b{color:var(--blau)}
+.liste b{font-weight:600}
+.liste small{color:var(--grau);font-size:14px;grid-column:1}
+.liste strong{grid-row:1/span 2;grid-column:2;font-size:26px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px}
+.liste b,.liste small{overflow-wrap:anywhere}
+.leer{padding:8px 0}
+.tausch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.tausch div{background:var(--bg);border-radius:12px;padding:14px}
+.tausch b{display:block;font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tausch .gut b{color:var(--gruen)}
+.knopf{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--blau);color:var(--karte);font-weight:600}
+@media (min-width:820px){.rangliste{columns:2;column-gap:40px}.rangliste li{break-inside:avoid}.rangliste li:nth-child(6){border:0}}
+
+details{margin-top:16px;padding-bottom:4px}
+summary{min-height:52px;padding:14px 20px;cursor:pointer;color:var(--blau)}
+.methodik p,.methodik h3{padding:0 20px;margin-left:0;max-width:75ch;font-size:15px}
+.methodik ul{margin:0 0 16px;padding:0 20px 0 38px;font-size:15px}
+.methodik li{margin:4px 0;overflow-wrap:anywhere}
+.methodik p:last-child{margin-bottom:16px}
+@media (max-width:480px){#wert{font-size:64px}.balken{gap:1px;height:180px}.balken i{margin:0 6%}.balken .zahl,.balken span{font-size:12px}.karte{padding:16px}.tausch b{font-size:32px}}

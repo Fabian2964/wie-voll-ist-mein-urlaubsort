@@ -1,0 +1,37 @@
+name: Daten aktualisieren
+# Lädt täglich neue Daten. Schlägt fehl, wenn Daten einbrechen, zu alt sind oder ein Prüftermin verstrichen ist.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: aktualisieren
+jobs:
+  daten:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node werkzeug/laden.mjs
+      - run: npm test
+      - run: npm run pruefen
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/daten
+          if git diff --cached --quiet; then
+            # GitHub schaltet Zeitpläne nach 60 Tagen ohne Änderung ab.
+            alter=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+            if [ "$alter" -lt 40 ]; then echo "Nichts Neues"; exit 0; fi
+            git commit -q --allow-empty -m "Keine neuen Daten, Zeitplan bleibt aktiv"
+          else
+            git commit -qm "Daten aktualisiert"
+          fi
+          git pull -q --rebase
+          git push

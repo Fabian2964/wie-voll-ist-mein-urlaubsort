@@ -1,0 +1,18 @@
+{
+  "name": "themenseite",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node werkzeug/vorschau.mjs",
+    "daten": "node werkzeug/laden.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "pruefen": "node werkzeug/pruefen.mjs entwurf",
+    "pruefen:veroeffentlichen": "node werkzeug/pruefen.mjs veroeffentlichen",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0"
+  }
+}

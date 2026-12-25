@@ -1,0 +1,2255 @@
+{
+"laender": {
+"AL": "Albanien",
+"AT": "Österreich",
+"BE": "Belgien",
+"BG": "Bulgarien",
+"CH": "Schweiz",
+"CY": "Zypern",
+"CZ": "Tschechien",
+"DE": "Deutschland",
+"DK": "Dänemark",
+"EE": "Estland",
+"EL": "Griechenland",
+"ES": "Spanien",
+"FI": "Finnland",
+"FR": "Frankreich",
+"HR": "Kroatien",
+"HU": "Ungarn",
+"IE": "Irland",
+"IS": "Island",
+"IT": "Italien",
+"LI": "Liechtenstein",
+"LT": "Litauen",
+"LU": "Luxemburg",
+"LV": "Lettland",
+"ME": "Montenegro",
+"MT": "Malta",
+"NL": "Niederlande",
+"NO": "Norwegen",
+"PL": "Polen",
+"PT": "Portugal",
+"RO": "Rumänien",
+"RS": "Serbien",
+"SE": "Schweden",
+"SI": "Slowenien",
+"SK": "Slowakei"
+},
+"gebiete": {
+"EL30": "Attika",
+"EL41": "Nördliche Ägäis",
+"EL42": "Südliche Ägäis",
+"EL43": "Kreta",
+"EL51": "Ostmakedonien und Thrakien",
+"EL52": "Zentralmakedonien",
+"EL53": "Westmakedonien",
+"EL54": "Epirus",
+"EL61": "Thessalien",
+"EL62": "Ionische Inseln",
+"EL63": "Westgriechenland",
+"EL64": "Mittelgriechenland",
+"EL65": "Peloponnes",
+"EL303": "Athen (Zentrum)",
+"EL307": "Piräus und Saronische Inseln",
+"EL411": "Lesbos und Limnos",
+"EL412": "Ikaria und Samos",
+"EL413": "Chios",
+"EL421": "Rhodos, Kos und Karpathos",
+"EL422": "Kykladen",
+"EL431": "Heraklion (Kreta)",
+"EL432": "Lasithi (Kreta)",
+"EL433": "Rethymno (Kreta)",
+"EL434": "Chania (Kreta)",
+"EL515": "Thasos und Kavala",
+"EL522": "Thessaloniki",
+"EL527": "Chalkidiki",
+"EL541": "Arta und Preveza",
+"EL613": "Magnisia und Sporaden",
+"EL621": "Zakynthos",
+"EL622": "Korfu",
+"EL623": "Kefalonia und Ithaka",
+"EL624": "Lefkada",
+"EL642": "Euböa",
+"EL651": "Argolis und Arkadien",
+"EL652": "Korinthia",
+"EL653": "Lakonien und Messenien",
+"ES11": "Galicien",
+"ES12": "Asturien",
+"ES13": "Kantabrien",
+"ES21": "Baskenland",
+"ES22": "Navarra",
+"ES23": "La Rioja",
+"ES24": "Aragonien",
+"ES30": "Madrid",
+"ES41": "Kastilien und León",
+"ES42": "Kastilien-La Mancha",
+"ES43": "Extremadura",
+"ES51": "Katalonien",
+"ES52": "Valencianische Gemeinschaft",
+"ES53": "Balearen",
+"ES61": "Andalusien",
+"ES62": "Murcia",
+"ES63": "Ceuta",
+"ES64": "Melilla",
+"ES70": "Kanarische Inseln",
+"ES521": "Alicante (Costa Blanca)",
+"ES522": "Castellón",
+"ES523": "Valencia",
+"ES531": "Ibiza und Formentera",
+"ES120": "Asturien",
+"ES130": "Kantabrien",
+"ES211": "Álava",
+"ES618": "Sevilla",
+"ITC1": "Piemont",
+"ITC2": "Aostatal",
+"ITC20": "Aostatal",
+"ITC3": "Ligurien",
+"ITC4": "Lombardei",
+"ITF1": "Abruzzen",
+"ITF2": "Molise",
+"ITF3": "Kampanien",
+"ITF4": "Apulien",
+"ITF5": "Basilikata",
+"ITF6": "Kalabrien",
+"ITG1": "Sizilien",
+"ITG2": "Sardinien",
+"ITH1": "Südtirol",
+"ITH10": "Südtirol",
+"ITH2": "Trentino",
+"ITH20": "Trentino",
+"ITH3": "Venetien",
+"ITH4": "Friaul-Julisch Venetien",
+"ITH5": "Emilia-Romagna",
+"ITI1": "Toskana",
+"ITI2": "Umbrien",
+"ITI3": "Marken",
+"ITI4": "Latium",
+"ITC11": "Turin",
+"ITC33": "Genua",
+"ITC4B": "Mantua",
+"ITC4C": "Mailand",
+"ITF33": "Neapel",
+"ITF48": "Barletta-Andria-Trani",
+"ITG19": "Syrakus",
+"ITG2H": "Südsardinien",
+"ITH35": "Venedig",
+"ITH36": "Padua",
+"ITI14": "Florenz",
+"ITI43": "Rom",
+"HR02": "Pannonisches Kroatien",
+"HR03": "Adriatisches Kroatien",
+"HR05": "Zagreb",
+"HR06": "Nordkroatien",
+"HR031": "Kvarner Bucht (Primorje-Gorski kotar)",
+"HR032": "Lika-Senj",
+"HR033": "Zadar",
+"HR034": "Šibenik-Knin",
+"HR035": "Split-Dalmatien",
+"HR036": "Istrien",
+"HR037": "Dubrovnik-Neretva",
+"HR050": "Zagreb",
+"PT11": "Nordportugal",
+"PT19": "Mittelportugal",
+"PT1A": "Lissabon",
+"PT1A0": "Lissabon",
+"PT1B": "Halbinsel Setúbal",
+"PT1B0": "Halbinsel Setúbal",
+"PT1D": "Westportugal und Tejo-Tal",
+"PT20": "Azoren",
+"PT200": "Azoren",
+"PT30": "Madeira",
+"PT300": "Madeira",
+"PT11A": "Großraum Porto",
+"PT1C1": "Alentejo-Küste",
+"FR10": "Paris und Île-de-France",
+"FRB0": "Centre-Val de Loire",
+"FRC1": "Burgund",
+"FRD1": "Basse-Normandie",
+"FRD2": "Haute-Normandie",
+"FRE2": "Picardie",
+"FRF1": "Elsass",
+"FRF3": "Lothringen",
+"FRH0": "Bretagne",
+"FRI1": "Aquitanien",
+"FRL0": "Provence-Alpes-Côte d’Azur",
+"FRM0": "Korsika",
+"FRY1": "Guadeloupe",
+"FRY2": "Martinique",
+"FRY4": "Réunion",
+"FRM01": "Südkorsika",
+"FRM02": "Nordkorsika",
+"FRL03": "Alpes-Maritimes (Nizza, Côte d’Azur)",
+"BE10": "Brüssel",
+"BE21": "Provinz Antwerpen",
+"BE22": "Provinz Limburg (Belgien)",
+"BE23": "Ostflandern",
+"BE24": "Flämisch-Brabant",
+"BE25": "Westflandern",
+"BE31": "Wallonisch-Brabant",
+"BE32": "Hennegau",
+"BE33": "Provinz Lüttich",
+"BE34": "Provinz Luxemburg (Belgien)",
+"BE35": "Provinz Namur",
+"CZ01": "Prag",
+"CZ010": "Prag",
+"CZ02": "Mittelböhmen",
+"CZ03": "Südwestböhmen",
+"CZ04": "Nordwestböhmen",
+"CZ05": "Nordostböhmen",
+"CZ06": "Südmähren und Vysočina",
+"CZ07": "Mittelmähren",
+"CZ08": "Mährisch-Schlesien",
+"CZ041": "Karlsbad",
+"DK01": "Hauptstadtregion Kopenhagen",
+"DK011": "Kopenhagen",
+"DK02": "Seeland",
+"DK03": "Süddänemark",
+"DK032": "Südjütland",
+"DK04": "Mitteljütland",
+"DK041": "Westjütland",
+"DK042": "Ostjütland",
+"DK05": "Nordjütland",
+"DK050": "Nordjütland",
+"DK031": "Fünen",
+"PL21": "Kleinpolen",
+"PL22": "Schlesien",
+"PL41": "Großpolen",
+"PL42": "Westpommern",
+"PL43": "Lebus",
+"PL51": "Niederschlesien",
+"PL52": "Oppeln",
+"PL61": "Kujawien-Pommern",
+"PL62": "Ermland-Masuren",
+"PL63": "Pommern",
+"PL71": "Łódź",
+"PL72": "Heiligkreuz",
+"PL81": "Lublin",
+"PL82": "Karpatenvorland",
+"PL84": "Podlachien",
+"PL91": "Region Warschau",
+"PL92": "Masowien",
+"CY00": "Zypern",
+"CY000": "Zypern",
+"ME00": "Montenegro",
+"ME000": "Montenegro",
+"IS00": "Island",
+"IS001": "Reykjavík und Umgebung",
+"IS002": "Island außerhalb der Hauptstadtregion",
+"MT00": "Malta",
+"MT001": "Malta (Hauptinsel)",
+"MT002": "Gozo und Comino",
+"LU00": "Luxemburg",
+"LU000": "Luxemburg",
+"EE00": "Estland",
+"LV00": "Lettland",
+"LI00": "Liechtenstein",
+"LI000": "Liechtenstein",
+"FI20": "Åland",
+"FI200": "Åland",
+"FI1D": "Nord- und Ostfinnland",
+"FI1D7": "Lappland (Finnland)",
+"NO07": "Nordnorwegen",
+"NO071": "Nordland (Lofoten)",
+"NO0A": "Westnorwegen",
+"NO0A2": "Vestland (Bergen)",
+"CH01": "Genferseeregion",
+"CH06": "Zentralschweiz",
+"CH07": "Tessin",
+"CH070": "Tessin",
+"CH05": "Ostschweiz",
+"CH056": "Graubünden",
+"CH012": "Wallis",
+"CH011": "Waadt",
+"CH013": "Genf",
+"CH021": "Bern",
+"CH061": "Luzern",
+"SI044": "Slowenische Küste und Karst",
+"SI042": "Oberkrain (Bled, Triglav)",
+"SI04": "Westslowenien",
+"SI03": "Ostslowenien",
+"HU11": "Budapest",
+"HU110": "Budapest",
+"NL11": "Groningen",
+"NL12": "Friesland (Niederlande)",
+"NL32": "Nordholland",
+"NL34": "Zeeland",
+"NL36": "Südholland",
+"NL42": "Limburg (Niederlande)",
+"NL41": "Nordbrabant",
+"AL01": "Nordalbanien",
+"AL02": "Mittelalbanien",
+"AL03": "Südalbanien",
+"SK01": "Region Bratislava",
+"SK010": "Region Bratislava",
+"RO22": "Südostrumänien (Schwarzes Meer)",
+"NL32B": "Amsterdam und Umgebung",
+"NL328": "Alkmaar und Umgebung",
+"NL32A": "Haarlem und Umgebung",
+"NL321": "Nordspitze Nordhollands (Texel)",
+"BE100": "Brüssel",
+"BE251": "Brügge und Umgebung",
+"BE255": "Ostende und Umgebung",
+"PL911": "Warschau",
+"PL213": "Krakau",
+"PL633": "Danzig, Gdingen, Sopot",
+"PL514": "Breslau",
+"PL415": "Posen",
+"PL424": "Stettin",
+"PL711": "Lodz",
+"PL428": "Region Stettin (Swinemünde)",
+"PL426": "Region Köslin (Kolberg)",
+"RO321": "Bukarest",
+"ES709": "Teneriffa",
+"SE110": "Region Stockholm",
+"SE214": "Gotland",
+"BG411": "Sofia (Stadt)",
+"BG331": "Warna",
+"BG341": "Burgas",
+"IE061": "Dublin",
+"IE053": "Südwestirland (Cork, Kerry)",
+"EL301": "Athen Nord",
+"EL302": "Athen West",
+"EL304": "Athen Süd",
+"EL305": "Ostattika",
+"EL306": "Westattika",
+"DK012": "Kopenhagen Umland",
+"FR101": "Paris",
+"AL022": "Tirana",
+"ES511": "Barcelona",
+"ES512": "Girona (Costa Brava)",
+"ES514": "Tarragona (Costa Dorada)",
+"ES617": "Málaga (Costa del Sol)",
+"AT334": "Tiroler Oberland (Ötztal, Ischgl)",
+"AT335": "Tiroler Unterland (Zillertal, Kitzbühel)",
+"AT331": "Außerfern (Tiroler Zugspitzregion)",
+"ES212": "Gipuzkoa (San Sebastián)",
+"ES213": "Bizkaia (Bilbao)",
+"EL525": "Pieria",
+"EL543": "Ioannina",
+"EL542": "Thesprotien",
+"EL633": "Elis (Olympia)",
+"EL632": "Achaia (Patras)"
+},
+"suchbegriffe": [
+[
+"Algarve",
+[
+"PT150"
+]
+],
+[
+"Lissabon",
+[
+"PT1A0"
+]
+],
+[
+"Porto",
+[
+"PT11A"
+]
+],
+[
+"Madeira",
+[
+"PT300"
+]
+],
+[
+"Azoren",
+[
+"PT200"
+]
+],
+[
+"Mallorca",
+[
+"ES532"
+]
+],
+[
+"Palma de Mallorca",
+[
+"ES532"
+]
+],
+[
+"Ibiza",
+[
+"ES531"
+]
+],
+[
+"Formentera",
+[
+"ES531"
+]
+],
+[
+"Menorca",
+[
+"ES533"
+]
+],
+[
+"Balearen",
+[
+"ES53"
+]
+],
+[
+"Teneriffa",
+[
+"ES709"
+]
+],
+[
+"Gran Canaria",
+[
+"ES705"
+]
+],
+[
+"Lanzarote",
+[
+"ES708"
+]
+],
+[
+"Fuerteventura",
+[
+"ES704"
+]
+],
+[
+"La Palma",
+[
+"ES707"
+]
+],
+[
+"La Gomera",
+[
+"ES706"
+]
+],
+[
+"El Hierro",
+[
+"ES703"
+]
+],
+[
+"Kanaren",
+[
+"ES70"
+]
+],
+[
+"Costa Brava",
+[
+"ES512"
+]
+],
+[
+"Costa Blanca",
+[
+"ES521"
+]
+],
+[
+"Benidorm",
+[
+"ES521"
+]
+],
+[
+"Costa del Sol",
+[
+"ES617"
+]
+],
+[
+"Costa Dorada",
+[
+"ES514"
+]
+],
+[
+"Costa de la Luz",
+[
+"ES612",
+"ES615"
+]
+],
+[
+"Costa Tropical",
+[
+"ES614"
+]
+],
+[
+"Barcelona",
+[
+"ES511"
+]
+],
+[
+"Andalusien",
+[
+"ES61"
+]
+],
+[
+"Katalonien",
+[
+"ES51"
+]
+],
+[
+"Gardasee, Ostufer (Verona)",
+[
+"ITH31"
+]
+],
+[
+"Gardasee, Westufer (Brescia)",
+[
+"ITC47"
+]
+],
+[
+"Gardasee, Nordufer (Trentino)",
+[
+"ITH20"
+]
+],
+[
+"Comer See",
+[
+"ITC42",
+"ITC43"
+]
+],
+[
+"Lago Maggiore, Westufer",
+[
+"ITC14"
+]
+],
+[
+"Lago Maggiore, Ostufer",
+[
+"ITC41"
+]
+],
+[
+"Lago Maggiore, Nordufer (Tessin)",
+[
+"CH070"
+]
+],
+[
+"Südtirol",
+[
+"ITH10"
+]
+],
+[
+"Dolomiten, Belluno",
+[
+"ITH33"
+]
+],
+[
+"Toskana",
+[
+"ITI1"
+]
+],
+[
+"Elba",
+[
+"ITI16"
+]
+],
+[
+"Chianti",
+[
+"ITI19",
+"ITI14"
+]
+],
+[
+"Rom",
+[
+"ITI43"
+]
+],
+[
+"Venedig",
+[
+"ITH35"
+]
+],
+[
+"Lido di Jesolo",
+[
+"ITH35"
+]
+],
+[
+"Bibione",
+[
+"ITH35"
+]
+],
+[
+"Caorle",
+[
+"ITH35"
+]
+],
+[
+"Lignano",
+[
+"ITH42"
+]
+],
+[
+"Rimini",
+[
+"ITH59"
+]
+],
+[
+"Riccione",
+[
+"ITH59"
+]
+],
+[
+"Florenz",
+[
+"ITI14"
+]
+],
+[
+"Mailand",
+[
+"ITC4C"
+]
+],
+[
+"Neapel",
+[
+"ITF33"
+]
+],
+[
+"Capri",
+[
+"ITF33"
+]
+],
+[
+"Ischia",
+[
+"ITF33"
+]
+],
+[
+"Amalfiküste",
+[
+"ITF35"
+]
+],
+[
+"Cilento",
+[
+"ITF35"
+]
+],
+[
+"Cinque Terre",
+[
+"ITC34"
+]
+],
+[
+"Gargano",
+[
+"ITF46"
+]
+],
+[
+"Salento",
+[
+"ITF45"
+]
+],
+[
+"Sardinien",
+[
+"ITG2"
+]
+],
+[
+"Costa Smeralda",
+[
+"ITG2D"
+]
+],
+[
+"Sizilien",
+[
+"ITG1"
+]
+],
+[
+"Taormina",
+[
+"ITG13"
+]
+],
+[
+"Liparische Inseln",
+[
+"ITG13"
+]
+],
+[
+"Apulien",
+[
+"ITF4"
+]
+],
+[
+"Kalabrien",
+[
+"ITF6"
+]
+],
+[
+"Tropea",
+[
+"ITF64"
+]
+],
+[
+"Kreta",
+[
+"EL43"
+]
+],
+[
+"Chania",
+[
+"EL434"
+]
+],
+[
+"Heraklion",
+[
+"EL431"
+]
+],
+[
+"Rethymno",
+[
+"EL433"
+]
+],
+[
+"Rhodos",
+[
+"EL421"
+]
+],
+[
+"Kos",
+[
+"EL421"
+]
+],
+[
+"Karpathos",
+[
+"EL421"
+]
+],
+[
+"Santorin",
+[
+"EL422"
+]
+],
+[
+"Mykonos",
+[
+"EL422"
+]
+],
+[
+"Naxos",
+[
+"EL422"
+]
+],
+[
+"Paros",
+[
+"EL422"
+]
+],
+[
+"Milos",
+[
+"EL422"
+]
+],
+[
+"Kykladen",
+[
+"EL422"
+]
+],
+[
+"Korfu",
+[
+"EL622"
+]
+],
+[
+"Zakynthos",
+[
+"EL621"
+]
+],
+[
+"Kefalonia",
+[
+"EL623"
+]
+],
+[
+"Lefkada",
+[
+"EL624"
+]
+],
+[
+"Samos",
+[
+"EL412"
+]
+],
+[
+"Lesbos",
+[
+"EL411"
+]
+],
+[
+"Thassos",
+[
+"EL515"
+]
+],
+[
+"Skiathos",
+[
+"EL613"
+]
+],
+[
+"Skopelos",
+[
+"EL613"
+]
+],
+[
+"Pilion",
+[
+"EL613"
+]
+],
+[
+"Chalkidiki",
+[
+"EL527"
+]
+],
+[
+"Athen",
+[
+"EL303"
+]
+],
+[
+"Peloponnes",
+[
+"EL65"
+]
+],
+[
+"Parga",
+[
+"EL541"
+]
+],
+[
+"Ägina",
+[
+"EL307"
+]
+],
+[
+"Istrien",
+[
+"HR036"
+]
+],
+[
+"Rovinj",
+[
+"HR036"
+]
+],
+[
+"Poreč",
+[
+"HR036"
+]
+],
+[
+"Kvarner Bucht",
+[
+"HR031"
+]
+],
+[
+"Krk",
+[
+"HR031"
+]
+],
+[
+"Rab",
+[
+"HR031"
+]
+],
+[
+"Lošinj",
+[
+"HR031"
+]
+],
+[
+"Pag",
+[
+"HR032",
+"HR033"
+]
+],
+[
+"Plitvicer Seen",
+[
+"HR032"
+]
+],
+[
+"Dalmatien",
+[
+"HR033",
+"HR034",
+"HR035",
+"HR037"
+]
+],
+[
+"Split",
+[
+"HR035"
+]
+],
+[
+"Hvar",
+[
+"HR035"
+]
+],
+[
+"Brač",
+[
+"HR035"
+]
+],
+[
+"Makarska",
+[
+"HR035"
+]
+],
+[
+"Dubrovnik",
+[
+"HR037"
+]
+],
+[
+"Korčula",
+[
+"HR037"
+]
+],
+[
+"Côte d’Azur",
+[
+"FRL03",
+"FRL05"
+]
+],
+[
+"Nizza",
+[
+"FRL03"
+]
+],
+[
+"Cannes",
+[
+"FRL03"
+]
+],
+[
+"Saint-Tropez",
+[
+"FRL05"
+]
+],
+[
+"Provence",
+[
+"FRL0"
+]
+],
+[
+"Korsika",
+[
+"FRM0"
+]
+],
+[
+"Bretagne",
+[
+"FRH0"
+]
+],
+[
+"Normandie",
+[
+"FRD1",
+"FRD2"
+]
+],
+[
+"Elsass",
+[
+"FRF1"
+]
+],
+[
+"Paris",
+[
+"FR101"
+]
+],
+[
+"Arcachon",
+[
+"FRI12"
+]
+],
+[
+"Biarritz",
+[
+"FRI15"
+]
+],
+[
+"Camargue",
+[
+"FRL04"
+]
+],
+[
+"Ardèche",
+[
+"FRK22"
+]
+],
+[
+"Chamonix",
+[
+"FRK28"
+]
+],
+[
+"Réunion",
+[
+"FRY40"
+]
+],
+[
+"Île de Ré",
+[
+"FRI32"
+]
+],
+[
+"Île d’Oléron",
+[
+"FRI32"
+]
+],
+[
+"Rügen",
+[
+"DE80L"
+]
+],
+[
+"Usedom",
+[
+"DE80N"
+]
+],
+[
+"Hiddensee",
+[
+"DE80L"
+]
+],
+[
+"Fischland-Darß-Zingst",
+[
+"DE80L"
+]
+],
+[
+"Warnemünde",
+[
+"DE803"
+]
+],
+[
+"Kühlungsborn",
+[
+"DE80K"
+]
+],
+[
+"Mecklenburgische Seenplatte",
+[
+"DE80J"
+]
+],
+[
+"Ostseebad Boltenhagen",
+[
+"DE80M"
+]
+],
+[
+"Sylt",
+[
+"DEF07"
+]
+],
+[
+"Amrum",
+[
+"DEF07"
+]
+],
+[
+"Föhr",
+[
+"DEF07"
+]
+],
+[
+"Sankt Peter-Ording",
+[
+"DEF07"
+]
+],
+[
+"Husum",
+[
+"DEF07"
+]
+],
+[
+"Büsum",
+[
+"DEF05"
+]
+],
+[
+"Helgoland",
+[
+"DEF09"
+]
+],
+[
+"Fehmarn",
+[
+"DEF08"
+]
+],
+[
+"Timmendorfer Strand",
+[
+"DEF08"
+]
+],
+[
+"Scharbeutz",
+[
+"DEF08"
+]
+],
+[
+"Norderney",
+[
+"DE947"
+]
+],
+[
+"Borkum",
+[
+"DE94C"
+]
+],
+[
+"Juist",
+[
+"DE947"
+]
+],
+[
+"Baltrum",
+[
+"DE947"
+]
+],
+[
+"Langeoog",
+[
+"DE94H"
+]
+],
+[
+"Spiekeroog",
+[
+"DE94H"
+]
+],
+[
+"Wangerooge",
+[
+"DE94A"
+]
+],
+[
+"Cuxhaven",
+[
+"DE932"
+]
+],
+[
+"Harz (Goslar)",
+[
+"DE916"
+]
+],
+[
+"Harz (Wernigerode)",
+[
+"DEE09"
+]
+],
+[
+"Bodensee, Friedrichshafen",
+[
+"DE147"
+]
+],
+[
+"Bodensee, Konstanz",
+[
+"DE138"
+]
+],
+[
+"Bodensee, Lindau",
+[
+"DE27A"
+]
+],
+[
+"Allgäu, Oberallgäu",
+[
+"DE27E"
+]
+],
+[
+"Allgäu, Füssen",
+[
+"DE27B"
+]
+],
+[
+"Berchtesgadener Land",
+[
+"DE215"
+]
+],
+[
+"Garmisch-Partenkirchen",
+[
+"DE21D"
+]
+],
+[
+"Tegernsee",
+[
+"DE21F"
+]
+],
+[
+"Chiemsee",
+[
+"DE21K",
+"DE21M"
+]
+],
+[
+"Hochschwarzwald",
+[
+"DE132"
+]
+],
+[
+"Baden-Baden",
+[
+"DE121"
+]
+],
+[
+"Bayerischer Wald (Freyung)",
+[
+"DE225"
+]
+],
+[
+"Mosel (Cochem)",
+[
+"DEB1C"
+]
+],
+[
+"Sauerland",
+[
+"DEA57"
+]
+],
+[
+"Spreewald",
+[
+"DE406",
+"DE40B"
+]
+],
+[
+"Sächsische Schweiz",
+[
+"DED2F"
+]
+],
+[
+"München",
+[
+"DE212"
+]
+],
+[
+"Berlin",
+[
+"DE300"
+]
+],
+[
+"Hamburg",
+[
+"DE600"
+]
+],
+[
+"Rothenburg ob der Tauber",
+[
+"DE256"
+]
+],
+[
+"Wien",
+[
+"AT130"
+]
+],
+[
+"Salzburg (Stadt und Umgebung)",
+[
+"AT323"
+]
+],
+[
+"Salzkammergut",
+[
+"AT315"
+]
+],
+[
+"Hallstatt",
+[
+"AT315"
+]
+],
+[
+"Zell am See",
+[
+"AT322"
+]
+],
+[
+"Gastein",
+[
+"AT322"
+]
+],
+[
+"Sölden",
+[
+"AT334"
+]
+],
+[
+"Ischgl",
+[
+"AT334"
+]
+],
+[
+"Serfaus",
+[
+"AT334"
+]
+],
+[
+"Kitzbühel",
+[
+"AT335"
+]
+],
+[
+"Zillertal",
+[
+"AT335"
+]
+],
+[
+"Innsbruck",
+[
+"AT332"
+]
+],
+[
+"Zugspitz Arena",
+[
+"AT331"
+]
+],
+[
+"Wörthersee",
+[
+"AT211"
+]
+],
+[
+"Neusiedler See",
+[
+"AT112"
+]
+],
+[
+"Bregenz",
+[
+"AT342"
+]
+],
+[
+"Kopenhagen",
+[
+"DK011"
+]
+],
+[
+"Bornholm",
+[
+"DK014"
+]
+],
+[
+"Blåvand",
+[
+"DK032"
+]
+],
+[
+"Skagen",
+[
+"DK050"
+]
+],
+[
+"Amsterdam",
+[
+"NL32B"
+]
+],
+[
+"Texel",
+[
+"NL321",
+"NL328"
+]
+],
+[
+"Brüssel",
+[
+"BE100"
+]
+],
+[
+"Brügge",
+[
+"BE251"
+]
+],
+[
+"Ostende",
+[
+"BE255"
+]
+],
+[
+"Prag",
+[
+"CZ010"
+]
+],
+[
+"Karlsbad",
+[
+"CZ041"
+]
+],
+[
+"Riesengebirge",
+[
+"CZ052"
+]
+],
+[
+"Budapest",
+[
+"HU110"
+]
+],
+[
+"Plattensee, Nordufer",
+[
+"HU213"
+]
+],
+[
+"Plattensee, Südufer",
+[
+"HU232"
+]
+],
+[
+"Krakau",
+[
+"PL213"
+]
+],
+[
+"Danzig",
+[
+"PL633"
+]
+],
+[
+"Breslau",
+[
+"PL514"
+]
+],
+[
+"Warschau",
+[
+"PL911"
+]
+],
+[
+"Swinemünde",
+[
+"PL428"
+]
+],
+[
+"Kolberg",
+[
+"PL426"
+]
+],
+[
+"Masuren",
+[
+"PL62"
+]
+],
+[
+"Goldstrand",
+[
+"BG331"
+]
+],
+[
+"Sonnenstrand",
+[
+"BG341"
+]
+],
+[
+"Zypern",
+[
+"CY000"
+]
+],
+[
+"Malta",
+[
+"MT00"
+]
+],
+[
+"Montenegro",
+[
+"ME000"
+]
+],
+[
+"Island",
+[
+"IS00"
+]
+],
+[
+"Reykjavík",
+[
+"IS001"
+]
+],
+[
+"Lofoten",
+[
+"NO071"
+]
+],
+[
+"Bergen (Norwegen)",
+[
+"NO0A2"
+]
+],
+[
+"Stockholm",
+[
+"SE110"
+]
+],
+[
+"Gotland",
+[
+"SE214"
+]
+],
+[
+"Lappland (Finnland)",
+[
+"FI1D7"
+]
+],
+[
+"Bled",
+[
+"SI042"
+]
+],
+[
+"Piran",
+[
+"SI044"
+]
+],
+[
+"Triglav",
+[
+"SI042"
+]
+],
+[
+"Dublin",
+[
+"IE061"
+]
+],
+[
+"Kerry",
+[
+"IE053"
+]
+],
+[
+"Graubünden",
+[
+"CH056"
+]
+],
+[
+"Davos",
+[
+"CH056"
+]
+],
+[
+"Zermatt",
+[
+"CH012"
+]
+],
+[
+"Tessin",
+[
+"CH070"
+]
+],
+[
+"Interlaken",
+[
+"CH021"
+]
+],
+[
+"Zürich",
+[
+"CH040"
+]
+],
+[
+"Genf",
+[
+"CH013"
+]
+],
+[
+"Luzern",
+[
+"CH061"
+]
+],
+[
+"Oia",
+[
+"EL422"
+]
+],
+[
+"Fira",
+[
+"EL422"
+]
+],
+[
+"Ios",
+[
+"EL422"
+]
+],
+[
+"Tinos",
+[
+"EL422"
+]
+],
+[
+"Andros",
+[
+"EL422"
+]
+],
+[
+"Syros",
+[
+"EL422"
+]
+],
+[
+"Sifnos",
+[
+"EL422"
+]
+],
+[
+"Amorgos",
+[
+"EL422"
+]
+],
+[
+"Agios Nikolaos",
+[
+"EL432"
+]
+],
+[
+"Elounda",
+[
+"EL432"
+]
+],
+[
+"Ierapetra",
+[
+"EL432"
+]
+],
+[
+"Hersonissos",
+[
+"EL431"
+]
+],
+[
+"Malia",
+[
+"EL431"
+]
+],
+[
+"Matala",
+[
+"EL431"
+]
+],
+[
+"Plakias",
+[
+"EL433"
+]
+],
+[
+"Paleochora",
+[
+"EL434"
+]
+],
+[
+"Lindos",
+[
+"EL421"
+]
+],
+[
+"Faliraki",
+[
+"EL421"
+]
+],
+[
+"Patmos",
+[
+"EL421"
+]
+],
+[
+"Kalymnos",
+[
+"EL421"
+]
+],
+[
+"Symi",
+[
+"EL421"
+]
+],
+[
+"Ithaka",
+[
+"EL623"
+]
+],
+[
+"Ikaria",
+[
+"EL412"
+]
+],
+[
+"Hydra",
+[
+"EL307"
+]
+],
+[
+"Spetses",
+[
+"EL307"
+]
+],
+[
+"Poros",
+[
+"EL307"
+]
+],
+[
+"Kalamata",
+[
+"EL653"
+]
+],
+[
+"Mani",
+[
+"EL653"
+]
+],
+[
+"Nafplio",
+[
+"EL651"
+]
+],
+[
+"Thessaloniki",
+[
+"EL522"
+]
+],
+[
+"Albufeira",
+[
+"PT150"
+]
+],
+[
+"Lagos",
+[
+"PT150"
+]
+],
+[
+"Portimão",
+[
+"PT150"
+]
+],
+[
+"Faro",
+[
+"PT150"
+]
+],
+[
+"Tavira",
+[
+"PT150"
+]
+],
+[
+"Sagres",
+[
+"PT150"
+]
+],
+[
+"Vilamoura",
+[
+"PT150"
+]
+],
+[
+"Cascais",
+[
+"PT1A0"
+]
+],
+[
+"Sintra",
+[
+"PT1A0"
+]
+],
+[
+"Funchal",
+[
+"PT300"
+]
+],
+[
+"Porto Santo",
+[
+"PT300"
+]
+],
+[
+"São Miguel",
+[
+"PT200"
+]
+],
+[
+"Ponta Delgada",
+[
+"PT200"
+]
+],
+[
+"Pico",
+[
+"PT200"
+]
+],
+[
+"Nazaré",
+[
+"PT1D1"
+]
+],
+[
+"Peniche",
+[
+"PT1D1"
+]
+],
+[
+"Ericeira",
+[
+"PT1D1"
+]
+],
+[
+"Comporta",
+[
+"PT1C1"
+]
+],
+[
+"Cala Ratjada",
+[
+"ES532"
+]
+],
+[
+"El Arenal",
+[
+"ES532"
+]
+],
+[
+"Cala Millor",
+[
+"ES532"
+]
+],
+[
+"Sóller",
+[
+"ES532"
+]
+],
+[
+"Playa del Inglés",
+[
+"ES705"
+]
+],
+[
+"Maspalomas",
+[
+"ES705"
+]
+],
+[
+"Jandía",
+[
+"ES704"
+]
+],
+[
+"Corralejo",
+[
+"ES704"
+]
+],
+[
+"Costa Calma",
+[
+"ES704"
+]
+],
+[
+"Playa Blanca",
+[
+"ES708"
+]
+],
+[
+"Puerto del Carmen",
+[
+"ES708"
+]
+],
+[
+"Playa de las Américas",
+[
+"ES709"
+]
+],
+[
+"Los Cristianos",
+[
+"ES709"
+]
+],
+[
+"Puerto de la Cruz",
+[
+"ES709"
+]
+],
+[
+"Lloret de Mar",
+[
+"ES512"
+]
+],
+[
+"Cadaqués",
+[
+"ES512"
+]
+],
+[
+"San Sebastián",
+[
+"ES212"
+]
+],
+[
+"Bilbao",
+[
+"ES213"
+]
+],
+[
+"Marbella",
+[
+"ES617"
+]
+],
+[
+"Paphos",
+[
+"CY000"
+]
+],
+[
+"Ayia Napa",
+[
+"CY000"
+]
+],
+[
+"Limassol",
+[
+"CY000"
+]
+],
+[
+"Larnaka",
+[
+"CY000"
+]
+],
+[
+"Gozo",
+[
+"MT002"
+]
+],
+[
+"Budva",
+[
+"ME000"
+]
+],
+[
+"Kotor",
+[
+"ME000"
+]
+],
+[
+"Ulcinj",
+[
+"ME000"
+]
+],
+[
+"Saranda",
+[
+"AL03"
+]
+],
+[
+"Ksamil",
+[
+"AL03"
+]
+],
+[
+"Albanische Riviera",
+[
+"AL03"
+]
+]
+]
+}

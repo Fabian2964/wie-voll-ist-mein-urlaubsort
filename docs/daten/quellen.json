@@ -1,0 +1,122 @@
+[
+ {
+  "id": "naechte-monat",
+  "name": "Eurostat: Übernachtungen nach Monat und NUTS-2-Region (tour_occ_nin2m)",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=de",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Weiterverwendung mit Quellenangabe erlaubt, auch gewerblich",
+   "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "frei"
+  },
+  "stand": "2025",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "jährlich, meist im Herbst",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "naechte-jahr",
+  "name": "Eurostat: Übernachtungen nach NUTS-3-Region (tour_occ_nin3)",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin3/default/table?lang=de",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Weiterverwendung mit Quellenangabe erlaubt, auch gewerblich",
+   "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "frei"
+  },
+  "stand": "2025",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "jährlich, meist im Herbst",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "einwohner",
+  "name": "Eurostat: Bevölkerung am 1. Januar nach NUTS-3-Region (demo_r_pjangrp3)",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjangrp3/default/table?lang=de",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Weiterverwendung mit Quellenangabe erlaubt, auch gewerblich",
+   "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "frei"
+  },
+  "stand": "2025",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "plattformen",
+  "name": "Eurostat: Übernachtungen über Online-Plattformen nach NUTS-3-Region (tour_ce_oan3)",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_ce_oan3/default/table?lang=de",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Weiterverwendung mit Quellenangabe erlaubt, auch gewerblich",
+   "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "frei"
+  },
+  "stand": "2025",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "jährlich, meist im Herbst",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "klima",
+  "name": "Eurostat: Heiz- und Kühlgradtage nach Monat und Region (nrg_chddr2_m)",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_chddr2_m/default/table?lang=de",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Weiterverwendung mit Quellenangabe erlaubt, auch gewerblich",
+   "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "frei"
+  },
+  "stand": "2025-12",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "gemeinden",
+  "name": "Eurostat: Gemeinden und ihre NUTS-3-Region, Ausgabe 2026 (LAU)",
+  "url": "https://ec.europa.eu/eurostat/web/nuts/local-administrative-units",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Weiterverwendung mit Quellenangabe erlaubt, auch gewerblich",
+   "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "frei"
+  },
+  "stand": "2025",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 36
+ },
+ {
+  "id": "geonames",
+  "name": "GeoNames: Lage der Orte (über das Paket all-the-cities 3.1.0)",
+  "url": "https://www.geonames.org/",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "status": "frei"
+  },
+  "stand": "2020-03",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 120
+ },
+ {
+  "id": "natural-earth",
+  "name": "Natural Earth: Küstenlinien (über das Paket world-atlas 2.0.2)",
+  "url": "https://www.naturalearthdata.com/",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "gemeinfrei",
+   "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "status": "frei"
+  },
+  "stand": "2019",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "unregelmäßig",
+  "hoechstalterMonate": 240
+ }
+]

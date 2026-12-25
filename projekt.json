@@ -1,0 +1,8 @@
+{
+  "id": "urlaubsort",
+  "titel": "Wie voll ist mein Urlaubsort?",
+  "kernfrage": "Wie voll ist es an meinem Urlaubsort, wann wird es leerer und wo ist es in der Nähe ruhiger?",
+  "eingabe": "Urlaubsort, Insel oder Region. Der Reisemonat ist mit August vorbelegt und mit einem Tippen änderbar.",
+  "zusatznutzen": "Die eigene Region suchen, jeden Monat einzeln sehen und dazu einen leereren Monat und ruhigere Gegenden mit ähnlichem Klima. Die geprüften Angebote zeigen nur Jahreswerte und Ranglisten ohne Suche.",
+  "freigabe": { "von": "Fabian", "am": "2026-12-26" }
+}

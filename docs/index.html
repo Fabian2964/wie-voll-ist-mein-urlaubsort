@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Urlaubsort eingeben und sehen, wie viele Gäste dort in jedem Monat auf 100 Einwohner kommen, wann es leerer ist und wo es in der Nähe ruhiger zugeht.">
+<title>Wie voll ist mein Urlaubsort?</title>
+<link rel="icon" href="symbol.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Wie voll ist mein Urlaubsort?</h1>
+  <p>Sehen Sie für 34 Länder Europas, wann es am Ziel leerer wird und wo es in der Nähe ruhiger ist.</p>
+</header>
+<p id="warnung" class="karte warnung" role="status" hidden>Diese Daten sind älter als vorgesehen. Bitte nutzen Sie das Ergebnis nur als Anhaltspunkt.</p>
+
+<form id="form" role="search" autocomplete="off" novalidate>
+  <label for="ort">Urlaubsort, Insel oder Region</label>
+  <div class="feld">
+    <input id="ort" type="text" role="combobox" aria-expanded="false" aria-controls="vorschlaege" aria-autocomplete="list" placeholder="z. B. Gardasee, Sylt, Kreta" enterkeyhint="search" spellcheck="false">
+    <ul id="vorschlaege" role="listbox" aria-label="Vorschläge" hidden></ul>
+  </div>
+  <p id="suchhinweis" class="hinweis" role="status"></p>
+  <div id="beliebt" class="beliebt" role="group" aria-label="Beliebte Ziele"></div>
+</form>
+
+<div class="spalten">
+  <section class="karte ergebnis" aria-labelledby="name">
+    <h2 id="name">–</h2>
+    <p id="gebiet" class="grau"></p>
+    <div aria-live="polite">
+      <p class="gross"><span id="wert">–</span> <span id="stufe" class="stufe"></span></p>
+      <p id="erklaerung"></p>
+      <p id="rang" class="grau"></p>
+    </div>
+    <fieldset id="monate">
+      <legend>Gäste je 100 Einwohner nach Monat. Tippen Sie auf Ihren Reisemonat.</legend>
+      <div id="balken" class="balken"></div>
+    </fieldset>
+    <p id="schaetzung" class="hinweis"></p>
+  </section>
+
+  <section class="karte kartenteil" aria-labelledby="kartentitel">
+    <div class="kopf">
+      <h2 id="kartentitel">Europa im Monat</h2>
+      <div class="segment" role="radiogroup" aria-label="Kartenausschnitt">
+        <label><input type="radio" name="ausschnitt" value="europa" checked><span>Europa</span></label>
+        <label><input type="radio" name="ausschnitt" value="nah"><span>Umgebung</span></label>
+      </div>
+    </div>
+    <svg id="karte" role="img" aria-label="Karte Europas. Jeder Punkt steht für einen Kreis oder eine Region, dunklere Punkte für mehr Gäste je Einwohner. Die Werte stehen auch in der Rangliste."></svg>
+    <p id="tipp" class="tipp" hidden></p>
+    <ul id="legende" class="legende" aria-label="Farben der Karte: Gäste je 100 Einwohner"></ul>
+  </section>
+</div>
+
+<div class="spalten">
+  <section class="karte" aria-labelledby="wann">
+    <h2 id="wann">Besserer Monat</h2>
+    <div id="monatstipp"></div>
+  </section>
+  <section class="karte" aria-labelledby="wo">
+    <h2 id="wo">Ruhiger in der Nähe</h2>
+    <p id="wotext" class="grau"></p>
+    <ol id="alternativen" class="liste"></ol>
+  </section>
+</div>
+
+<section class="karte" aria-labelledby="ranglistentitel">
+  <div class="kopf">
+    <h2 id="ranglistentitel">Hier ist es am vollsten</h2>
+    <div class="segment" role="radiogroup" aria-label="Rangliste für">
+      <label><input type="radio" name="raum" value="" checked><span>Europa</span></label>
+      <label><input type="radio" name="raum" value="DE"><span>Deutschland</span></label>
+    </div>
+  </div>
+  <p id="auffaellig" class="grau"></p>
+  <ol id="rangliste" class="liste rangliste"></ol>
+</section>
+
+<details class="methodik">
+  <summary>Methodik, Quellen und Grenzen</summary>
+  <h3>Was die Zahl bedeutet</h3>
+  <p>Wir teilen die Übernachtungen eines Monats durch die Zahl der Tage und setzen sie ins Verhältnis zur Bevölkerung. 30 heißt: An einem durchschnittlichen Tag kommen auf 100 Einwohner 30 Übernachtungsgäste.</p>
+  <h3>Wie genau das ist</h3>
+  <p>Monatswerte veröffentlicht Eurostat nur für größere Regionen (NUTS 2), Jahreswerte auch für Kreise, Provinzen und Inseln (NUTS 3). Für diese verteilen wir den Jahreswert nach dem Monatsverlauf der größeren Region. Das ist eine Schätzung. An vier Küstenkreisen in Schleswig-Holstein, für die es Juliwerte vom Statistikamt Nord gibt, lag sie 2025 zwischen 15 Prozent zu niedrig und 6 Prozent zu hoch, in zwei Kreisen am Hamburger Rand rund 20 Prozent zu hoch. Einzelne Orte können deutlich vom Wert ihres Kreises abweichen, etwa ein Seebad vom Hinterland.</p>
+  <h3>Was fehlt</h3>
+  <p>Gezählt werden Hotels, Pensionen, Ferienunterkünfte und Campingplätze. Kleine private Vermieter und Tagesausflügler, auch von Kreuzfahrtschiffen, sind nicht oder nur teilweise enthalten. Für Tirol meldet die nationale Statistik rund ein Viertel mehr Übernachtungen, für Schleswig-Holstein rund ein Zehntel. Übernachtungen über Online-Plattformen zeigen wir getrennt, weil sie sich mit der amtlichen Statistik überschneiden und nicht addiert werden dürfen. Für Großbritannien, die Türkei und Nordmazedonien gibt es keine aktuellen Zahlen.</p>
+  <h3>Stufen</h3>
+  <p id="stufentext"></p>
+  <h3>Wie die Vorschläge entstehen</h3>
+  <p id="vorschlagstext"></p>
+  <h3>Quellen</h3>
+  <ul id="quellen"></ul>
+  <p>Die Ortsnamen führen zum jeweiligen Kreis. Namen wurden für bekannte Ziele von Hand ins Deutsche übertragen. Ihre Eingaben bleiben auf Ihrem Gerät.</p>
+</details>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

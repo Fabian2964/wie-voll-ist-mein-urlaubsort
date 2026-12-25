@@ -1,0 +1,48 @@
+name: Seite veröffentlichen
+# Veröffentlicht nur, wenn alle Prüfungen bestanden sind und Fabians Freigabe in projekt.json steht.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [Daten aktualisieren]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: seite
+jobs:
+  pruefung:
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    uses: ./.github/workflows/pruefung.yml
+  freigabe:
+    needs: pruefung
+    runs-on: ubuntu-latest
+    outputs:
+      erteilt: ${{ steps.lesen.outputs.erteilt }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: lesen
+        run: |
+          erteilt=$(node -p 'Boolean(require("./projekt.json").freigabe)')
+          echo "erteilt=$erteilt" >> "$GITHUB_OUTPUT"
+          if [ "$erteilt" = true ]; then node werkzeug/pruefen.mjs veroeffentlichen; else echo "Noch nicht freigegeben, Seite bleibt offline."; fi
+  seite:
+    needs: freigabe
+    if: needs.freigabe.outputs.erteilt == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: seite
+        uses: actions/deploy-pages@v5
