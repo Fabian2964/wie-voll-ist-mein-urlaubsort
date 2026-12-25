@@ -1,0 +1,47 @@
+# Wie voll ist mein Urlaubsort?
+
+Zeigt für 34 Länder Europas, wie viele Übernachtungsgäste in jedem Monat auf 100 Einwohner kommen, welcher Monat leerer ist und wo es in der Nähe ruhiger zugeht. Statische Seite in `docs/`, alle Eingaben bleiben im Browser.
+
+## Daten
+
+Quellen mit Lizenz, Stand und zulässigem Alter stehen in `docs/daten/quellen.json`, einzelne Rechengrößen in `docs/daten/werte.json`. Die Seite zeigt beides an.
+
+Hauptquelle ist die Schnittstelle von Eurostat (JSON-stat, ohne Schlüssel). Sie liefert Übernachtungen in Hotels, Ferienunterkünften und auf Campingplätzen:
+
+- je Monat für 268 Regionen (NUTS 2)
+- je Jahr für 1.249 Kreise, Provinzen und Inseln (NUTS 3)
+
+Neue Jahre erscheinen meist im Herbst. `laden.mjs` übernimmt ein Jahr erst, wenn es für 95 Prozent der Gebiete vorliegt. Es fehlen Großbritannien, die Türkei und Nordmazedonien, für die Kanaren, Madeira und die Azoren fehlen Klimadaten.
+
+Monatswerte der Kreise sind geschätzt: Jahreswert mal Monatsanteil der Region. Prüfung in `recherche/datenpruefung.md`.
+
+**Von Hand gepflegt:** `gebiete.json`, `orte.json` und `karte.json` entstehen mit `werkzeug/gebiete/bauen.py` aus der Gemeindetabelle von Eurostat, GeoNames und Natural Earth. Das ist nur bei einem neuen Gebietsstand nötig. Deutsche Namen und Urlaubsziele stehen in `werkzeug/gebiete/namen.json`. Regeln und Schwellen stehen in `docs/daten/werte.json`.
+
+Bei einem neuen Berichtsjahr überspringt ein Test die Vergleichswerte für 2025. Dann in `tests/rechnen.test.mjs` neue eintragen und die Prozentangaben im Abschnitt Methodik der Seite prüfen.
+
+## Befehle
+
+| Befehl | Zweck |
+|---|---|
+| `npm start` | Vorschau unter http://localhost:8123 |
+| `npm run daten` | neue Daten laden |
+| `npm test` | Rechenkern und Datenprüfung testen |
+| `npm run pruefen` | zeigt, was für den Entwurf noch fehlt |
+| `npm run pruefen:veroeffentlichen` | zeigt, was vor der Veröffentlichung noch fehlt |
+| `npm run test:e2e` | Bedienung und Barrierefreiheit, legt Bilder in `bilder/` ab |
+
+## Grenzen
+
+- Tagesausflügler, Kreuzfahrtgäste und viele kleine private Vermieter fehlen.
+- Einzelne Orte können stark vom Wert ihres Kreises abweichen.
+- „Ähnliches Klima“ vergleicht nur Heiz- und Kühlgradtage. Strand, Berge und Schnee sind nicht berücksichtigt.
+
+## Später
+
+- Kurtaxen, Eintritt und Regeln einzelner Städte
+- Schneelage für den Winterurlaub
+- Verknüpfung mit dem Urlaubsländer-Check
+
+## Veröffentlichen
+
+Erst wenn `freigabe` in `projekt.json` gesetzt ist, etwa `{ "von": "Fabian", "am": "2027-01-15" }`, stellt GitHub die Seite online. Diesen Eintrag gibt es nur nach Fabians ausdrücklichem Ja.

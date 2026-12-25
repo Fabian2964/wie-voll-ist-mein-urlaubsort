@@ -1,0 +1,14 @@
+{
+  "stand": "2026-12-26",
+  "pruefenBis": "2027-12-31",
+  "werte": {
+    "stufen": { "wert": [0.5, 0.8, 0.95, 0.99], "einheit": "Anteil aller Kreise und Monate, ab dem die nächste Stufe beginnt (belebt, viel los, voll, sehr voll). Eigene Festlegung.", "quellen": ["naechte-jahr", "naechte-monat", "einwohner"] },
+    "waermeMonat": { "wert": 2.5, "einheit": "Höchster Unterschied der Gradtage je Tag, damit ein anderer Monat als ähnlich warm gilt. Eigene Festlegung.", "quellen": ["klima"] },
+    "waermeOrt": { "wert": 2, "einheit": "Höchster Unterschied der Gradtage je Tag, damit ein anderer Ort als ähnlich warm gilt. Eigene Festlegung.", "quellen": ["klima"] },
+    "leerer": { "wert": 0.8, "einheit": "Ein empfohlener Monat hat höchstens diesen Anteil der Gäste. Eigene Festlegung.", "quellen": ["naechte-monat"] },
+    "halb": { "wert": 0.5, "einheit": "Eine ruhigere Alternative hat höchstens diesen Anteil der Gäste je Einwohner. Eigene Festlegung.", "quellen": ["naechte-jahr"] },
+    "mindestNaechte": { "wert": 5, "einheit": "Übernachtungen je Einwohner im Jahr, ab denen ein Kreis als touristisch erschlossen gilt. Eigene Festlegung.", "quellen": ["naechte-jahr", "einwohner"] },
+    "umkreis": { "wert": 600, "einheit": "Kilometer Luftlinie, in denen Alternativen gesucht werden. Eigene Festlegung.", "quellen": ["geonames"] },
+    "grossstadt": { "wert": 200000, "einheit": "Einwohner, ab denen eine Stadt als Alternative zu einer anderen Stadt gezeigt wird. Eigene Festlegung.", "quellen": ["einwohner"] }
+  }
+}
