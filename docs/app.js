@@ -294,6 +294,8 @@ try {
   ausAdresse();
   addEventListener("hashchange", () => { ausAdresse(); zustand.titel = ""; zeige(); });
   zeige();
+  // Wer schon beim Laden getippt hat, bekommt jetzt seine Treffer.
+  if ($("ort").value && document.activeElement === $("ort")) $("ort").dispatchEvent(new Event("input"));
 } catch (fehler) {
   console.error(fehler);
   $("erklaerung").textContent = "Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu.";

@@ -83,3 +83,13 @@ test("sagt, wenn ein Ort unbekannt ist", async ({ page }) => {
   await page.getByRole("combobox").fill("xyzxyz");
   await expect(page.locator("#suchhinweis")).toContainText("kennen wir nicht");
 });
+
+test("zeigt Treffer, wenn schon vor dem Laden der Daten getippt wurde", async ({ page }) => {
+  let weiter;
+  const warten = new Promise(r => { weiter = r; });
+  await page.route("**/daten/orte.json", async route => { await warten; await route.continue(); });
+  await page.goto("/");
+  await page.getByRole("combobox").fill("westerl");
+  weiter();
+  await expect(page.getByRole("option").first()).toContainText("Nordfriesland");
+});
