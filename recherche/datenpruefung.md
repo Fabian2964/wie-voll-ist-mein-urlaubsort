@@ -66,6 +66,12 @@ Das Statistikamt Nord veröffentlicht Monate auch je Kreis. Jahreswert des Kreis
 | Herzogtum Lauenburg | 128.125 | 108.145 | +18,5 % |
 | Pinneberg | 117.002 | 97.041 | +20,6 % |
 
+## Ergänzungen vom 30. Dezember 2026
+
+- **Schulferien 2027:** Winter bis Sommer von der [Kultusministerkonferenz](https://www.kmk.org/service/ferienregelung/ferienkalender.html). Herbst und Weihnachten stimmen in [schulferien-deutschland.org](https://schulferien-deutschland.org/schulferien-2027) und [kalenderpedia.de](https://www.kalenderpedia.de/ferien/ferien-2027.html) überein, amtlich nicht geprüft.
+- **Fläche:** Eurostat reg_area3, jüngster Wert je Gebiet. Berlin 891 Quadratkilometer, wie amtlich.
+- **Ostern und Pfingsten** lagen 2025 später als 2027. Die Seite sagt das.
+
 ## Nicht abschließend geprüft
 
 - Güte der Schätzung außerhalb von Schleswig-Holstein, besonders in Regionen mit Küste und Bergland zugleich. Die Seite kennzeichnet geschätzte Werte.

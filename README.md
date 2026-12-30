@@ -36,6 +36,12 @@ Bei einem neuen Berichtsjahr überspringt ein Test die Vergleichswerte für 2025
 - Einzelne Orte können stark vom Wert ihres Kreises abweichen.
 - „Ähnliches Klima“ vergleicht nur Heiz- und Kühlgradtage. Strand, Berge und Schnee sind nicht berücksichtigt.
 
+- Großstädte: Die Stufe berücksichtigt auch Gäste je Quadratkilometer. Für Serbien und einen Teil Norwegens fehlt die Fläche.
+
+## Ferien pflegen
+
+`docs/daten/ferien.json` ist von Hand gepflegt. Neue Termine veröffentlicht die [Kultusministerkonferenz](https://www.kmk.org/service/ferienregelung/ferienkalender.html). Vor Ablauf des Kalenderjahrs das nächste Jahr ergänzen.
+
 ## Später
 
 - Kurtaxen, Eintritt und Regeln einzelner Städte

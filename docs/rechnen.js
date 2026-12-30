@@ -6,9 +6,9 @@ export const gaesteJe100 = (naechte, einwohner, anzahlTage) => (einwohner > 0 ? 
 
 // Führt die Quellen je Gebiet zusammen. NUTS 2 hat amtliche Monatswerte. Für NUTS 3 gibt es nur
 // Jahreswerte, sie werden nach dem Monatsverlauf der übergeordneten Region verteilt (Schätzung).
-export function verbinde({ gebiete, monat, jahr, einwohner, klima, plattformen, monatsjahr }) {
+export function verbinde({ gebiete, monat, jahr, einwohner, klima, plattformen, flaeche = [], monatsjahr }) {
   const nach = (liste, feld) => new Map(liste.map(e => [e.g, feld ? e[feld] : e]));
-  const m = nach(monat, "n"), j = nach(jahr), ew = nach(einwohner, "n"), w = nach(klima, "w"), p = nach(plattformen, "n");
+  const m = nach(monat, "n"), j = nach(jahr), ew = nach(einwohner, "n"), w = nach(klima, "w"), p = nach(plattformen, "n"), f = nach(flaeche, "n");
   const kinder = {};
   for (const e of jahr) kinder[e.g.slice(0, 4)] = (kinder[e.g.slice(0, 4)] ?? 0) + 1;
   const ergebnis = new Map();
@@ -17,10 +17,11 @@ export function verbinde({ gebiete, monat, jahr, einwohner, klima, plattformen, 
     if (!verlauf || !einw) continue;
     const summe = verlauf.reduce((a, b) => a + b, 0), naechte = kreis ? j.get(ort.g)?.n : summe;
     if (naechte === undefined || !summe) continue;
+    const gaeste = verlauf.map((n, i) => gaesteJe100(naechte * n / summe, einw, tage(monatsjahr, i)));
     ergebnis.set(ort.g, {
       ...ort, naechte, vorjahr: kreis ? j.get(ort.g).v : undefined, einwohner: einw, waerme: w.get(ort.g), plattform: p.get(ort.g),
       geschaetzt: kreis && kinder[region] > 1,
-      gaeste: verlauf.map((n, i) => gaesteJe100(naechte * n / summe, einw, tage(monatsjahr, i))),
+      gaeste, jeKm2: f.get(ort.g) > 0 ? gaeste.map(w => w * einw / 100 / f.get(ort.g)) : undefined,
     });
   }
   return ergebnis;
@@ -38,7 +39,16 @@ export const grenzen = (daten, anteile) => {
   const alle = kreise(daten).flatMap(e => e.gaeste);
   return anteile.map(a => quantil(alle, a));
 };
+export const grenzenKm2 = (daten, anteile) => {
+  const alle = kreise(daten).flatMap(e => e.jeKm2 ?? []);
+  return anteile.map(a => quantil(alle, a));
+};
 export const stufe = (wert, grenze) => grenze.filter(g => wert >= g).length;
+
+// In Großstädten leben so viele Menschen, dass Gäste je Einwohner wenig auffallen. Dort gilt die höhere
+// der beiden Stufen, je Einwohner oder je Quadratkilometer.
+export const stufeVon = (e, monat, grenze, grenzeKm2) =>
+  Math.max(stufe(e.gaeste[monat], grenze), e.stadt && e.jeKm2 ? stufe(e.jeKm2[monat], grenzeKm2) : 0);
 
 // Anteil der Kreise mit weniger Gästen je Einwohner im selben Monat, in Prozent.
 export function vollerAls(daten, wert, monat) {
@@ -80,6 +90,31 @@ export function alternativen(daten, ort, monat, { waermeOrt, halb, mindestNaecht
     .map(e => ({ ...e, km: kilometer(ort, e) })).filter(e => e.km <= umkreis).sort((a, b) => a.km - b.km);
   const regionen = new Set();
   return treffer.filter(e => inseln || (!regionen.has(e.g.slice(0, 4)) && regionen.add(e.g.slice(0, 4)))).slice(0, anzahl);
+}
+
+// Mittlere Zahl der Gäste zwischen zwei Tagen (JJJJ-MM-TT, beide eingeschlossen), gewichtet nach Tagen je Monat.
+export function gaesteZwischen(ort, von, bis) {
+  let summe = 0, anzahl = 0;
+  for (let t = Date.parse(von); t <= Date.parse(bis); t += 864e5) { summe += ort.gaeste[new Date(t).getUTCMonth()]; anzahl++; }
+  return summe / anzahl;
+}
+
+// Ferien, die noch nicht vorbei sind und mindestens die genannte Zahl an Tagen dauern.
+export const kommendeFerien = (ferien, heute, mindestTage) => ferien
+  .map(([name, von, bis]) => ({ name, von, bis, tage: (Date.parse(bis) - Date.parse(von)) / 864e5 + 1 }))
+  .filter(f => f.bis >= heute && f.tage >= mindestTage);
+
+// Ziele für alle, die noch keins haben. Lage: meer, land oder stadt. Klima: warm, mild, kuehl oder leer für beliebig.
+// Nach Entfernung sortiert, wenn der Wohnort bekannt ist, sonst nach Zahl der Gäste. Höchstens eines je Region.
+export function findeZiele(daten, { monat, lage, klima, hoechstens, heimat, anzahl }, { warm, mild, mindestNaechte, mindestStadt, grossstadt }, grenze, grenzeKm2) {
+  const artDesKlimas = w => (w >= warm ? "warm" : w >= mild ? "mild" : "kuehl");
+  const regionen = new Set();
+  return kreise(daten).filter(e =>
+    e.g !== heimat?.g && (lage === "stadt" ? e.stadt && e.einwohner >= grossstadt : !e.stadt && Boolean(e.meer) === (lage === "meer"))
+    && e.naechte / e.einwohner >= (lage === "stadt" ? mindestStadt : mindestNaechte)
+    && (!klima || (e.waerme && artDesKlimas(e.waerme[monat]) === klima)) && stufeVon(e, monat, grenze, grenzeKm2) <= hoechstens)
+    .map(e => ({ ...e, km: heimat && kilometer(heimat, e) })).sort((a, b) => (heimat ? a.km - b.km : a.gaeste[monat] - b.gaeste[monat]))
+    .filter(e => !regionen.has(e.g.slice(0, 4)) && regionen.add(e.g.slice(0, 4))).slice(0, anzahl);
 }
 
 export const ohneAkzente = t => t.toLowerCase().replaceAll("ß", "ss").replaceAll("ł", "l").replaceAll("ø", "o").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
