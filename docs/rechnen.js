@@ -84,6 +84,12 @@ export function bessererMonat(ort, monat, { waermeMonat, leerer }) {
   return naechster ? { ...naechster, kuehler: true } : null;
 }
 
+// Ohne Klimadaten: der leerste Monat höchstens zwei Monate vor oder nach dem gewählten.
+export function ruhigerNachbar(ort, monat, { leerer }) {
+  const bester = [-2, -1, 1, 2].map(d => (monat + d + 12) % 12).map(m => ({ monat: m, gaeste: ort.gaeste[m] })).sort((a, b) => a.gaeste - b.gaeste)[0];
+  return bester.gaeste <= ort.gaeste[monat] * leerer ? bester : null;
+}
+
 // Ruhigere Kreise in der Nähe: gleiche Lage (Meer, Binnenland oder Großstadt), ähnliche Wärme im Monat und übers Jahr,
 // höchstens halb so viele Gäste, aber touristisch erschlossen. Höchstens einer je Region.
 export function alternativen(daten, ort, monat, { waermeOrt, halb, mindestNaechte, umkreis, grossstadt, anzahl }) {

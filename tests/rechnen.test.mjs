@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { alternativen, bessererMonat, findeZiele, gaesteJe100, gaesteZwischen, grenzen, kilometer, kommendeFerien, kreise, quantil, stufe, stufeVon, suche, tage, verbinde, verbindeFern, vollerAls } from "../docs/rechnen.js";
+import { alternativen, bessererMonat, findeZiele, gaesteJe100, gaesteZwischen, grenzen, kilometer, kommendeFerien, kreise, quantil, ruhigerNachbar, stufe, stufeVon, suche, tage, verbinde, verbindeFern, vollerAls } from "../docs/rechnen.js";
 import { jahreswerte, juengste, monatswerte, vollesJahr, waermewerte, zeilen } from "../werkzeug/laden.mjs";
 
 const nah = (ist, soll, toleranz) => assert.ok(Math.abs(ist - soll) <= toleranz, `${ist} statt ${soll}`);
@@ -180,4 +180,10 @@ test("Fernziele stimmen mit den Jahreswerten der Quellen überein", () => {
   // Hawaii: Jahresmittel laut Pressemitteilung für Dezember 2025, dort nachträglich leicht berichtigt.
   const mittel = g => summe(liste.find(e => e.g === g).anwesend.map((n, i) => n * tage(2025, i))) / 365;
   for (const [g, soll] of [["USOAH", 108400], ["USMAU", 53643 + 412 + 437], ["USKAU", 28534], ["USBIG", 36104]]) nah(mittel(g) / soll, 1, 0.005);
+});
+
+test("nennt ohne Klimadaten den leersten Nachbarmonat, auch über den Jahreswechsel", () => {
+  const ort = { gaeste: monate(9, 5, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10) };
+  assert.deepEqual(ruhigerNachbar(ort, 11, { leerer: 0.8 }), { monat: 1, gaeste: 5 });
+  assert.equal(ruhigerNachbar(ort, 7, { leerer: 0.8 }), null);
 });

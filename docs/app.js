@@ -1,5 +1,5 @@
 import { standText, ueberfaellig, zuAlt } from "./aktuell.js";
-import { alternativen, bessererMonat, findeZiele, gaesteZwischen, grenzen, grenzenKm2, kommendeFerien, kreise, ohneAkzente, stufe, stufeVon, suche, verbinde, verbindeFern, vollerAls } from "./rechnen.js";
+import { alternativen, bessererMonat, findeZiele, gaesteZwischen, grenzen, grenzenKm2, kommendeFerien, kreise, ohneAkzente, ruhigerNachbar, stufe, stufeVon, suche, verbinde, verbindeFern, vollerAls } from "./rechnen.js";
 
 const $ = id => document.getElementById(id);
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
@@ -57,7 +57,7 @@ function zeigeErgebnis(ort) {
   $("stufe").className = `stufe f${s}`;
   $("erklaerung").textContent = `Übernachtungsgäste kommen im ${MONATE[monat]} an einem durchschnittlichen Tag auf 100 Einwohner.${wert > 100 ? " Das sind mehr Gäste als Einheimische." : ""}`;
   const anteil = vollerAls(daten, wert, monat);
-  $("rang").textContent = anteil >= 50 ? `Voller als ${anteil} Prozent der Kreise und Regionen Europas. Deutschland insgesamt: ${zahl(deutschland()[monat])}.` : `Leerer als ${100 - anteil} Prozent der Kreise und Regionen Europas. Deutschland insgesamt: ${zahl(deutschland()[monat])}.`;
+  $("rang").textContent = anteil >= 50 ? `Voller als ${anteil === 100 ? "alle" : `${anteil} Prozent der`} Kreise und Regionen Europas. Deutschland insgesamt: ${zahl(deutschland()[monat])}.` : `Leerer als ${100 - anteil} Prozent der Kreise und Regionen Europas. Deutschland insgesamt: ${zahl(deutschland()[monat])}.`;
 
   if (ort.stadt && ort.jeKm2 && s > stufe(wert, grenze)) $("rang").textContent = `Je Einwohner wirkt das wenig. In der Großstadt kommen aber ${zahl(ort.jeKm2[monat])} Gäste auf jeden Quadratkilometer. Deshalb gilt sie hier als ${STUFEN[s].toLowerCase()}.`;
   zeigeZuhause(ort);
@@ -169,7 +169,7 @@ function zeile(e, unter) {
 }
 
 function zeigeVorschlaege(ort) {
-  const { monat } = zustand, wert = ort.gaeste[monat], b = bessererMonat(ort, monat, regeln), ziel = $("monatstipp");
+  const { monat } = zustand, wert = ort.gaeste[monat], b = ort.fern ? ruhigerNachbar(ort, monat, regeln) : bessererMonat(ort, monat, regeln), ziel = $("monatstipp");
   if (b) {
     const weniger = Math.round((1 - b.gaeste / wert) * 100), tausch = element("div", undefined, "tausch");
     for (const [name, w, klasse] of [[MONATE[monat], wert, ""], [MONATE[b.monat], b.gaeste, "gut"]]) {
@@ -180,10 +180,10 @@ function zeigeVorschlaege(ort) {
     const knopf = element("button", `${MONATE[b.monat]} ansehen`, "knopf");
     knopf.type = "button";
     knopf.addEventListener("click", () => { zustand.monat = b.monat; zeige(); });
-    ziel.replaceChildren(element("p", `Im ${MONATE[b.monat]} sind ${weniger} Prozent weniger Gäste da, ${b.kuehler ? "es ist aber spürbar kühler. Ähnlich warm und deutlich leerer ist kein Monat" : "bei ähnlicher Wärme"}.`), tausch, knopf);
+    ziel.replaceChildren(element("p", ort.fern ? `Der ruhigste Monat rund um den ${MONATE[monat]} ist der ${MONATE[b.monat]}, mit ${weniger} Prozent weniger Gästen. Klimadaten fehlen uns hier, bitte prüfen Sie das Wetter.` : `Im ${MONATE[b.monat]} sind ${weniger} Prozent weniger Gäste da, ${b.kuehler ? "es ist aber spürbar kühler. Ähnlich warm und deutlich leerer ist kein Monat" : "bei ähnlicher Wärme"}.`), tausch, knopf);
   } else {
     const ruhigster = ort.gaeste.indexOf(Math.min(...ort.gaeste));
-    const grund = !ort.waerme ? "Für dieses Ziel fehlen Klimadaten, deshalb vergleichen wir die Monate nicht."
+    const grund = ort.fern ? `Rund um den ${MONATE[monat]} ist hier kein Monat deutlich leerer.` : !ort.waerme ? "Für dieses Ziel fehlen Klimadaten, deshalb vergleichen wir die Monate nicht."
       : monat < 3 || monat > 9 ? "Im Winter entscheidet oft der Schnee. Dazu haben wir keine Daten und schlagen deshalb keinen anderen Monat vor."
         : `Kein ähnlich warmer Monat ist hier deutlich leerer als der ${MONATE[monat]}.`;
     ziel.replaceChildren(element("p", grund), element("p", ruhigster === monat ? `Der ${MONATE[monat]} ist hier der ruhigste Monat.` : `Am ruhigsten ist es im ${MONATE[ruhigster]} mit einem Wert von ${zahl(ort.gaeste[ruhigster])}.`, "grau leer"));
