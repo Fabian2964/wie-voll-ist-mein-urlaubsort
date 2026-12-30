@@ -148,5 +148,88 @@
   "abgerufen": "2026-12-30",
   "rhythmus": "jährlich",
   "hoechstalterMonate": 12
+ },
+ {
+  "id": "tuerkei",
+  "name": "Türkisches Ministerium für Kultur und Tourismus: Übernachtungen je Provinz und Monat (Monatsbulletins 2025)",
+  "url": "https://yigm.ktb.gov.tr/TR-394169/2025.html",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "keine freie Lizenz genannt, Einzelwerte mit Quellenangabe",
+   "url": "https://yigm.ktb.gov.tr/",
+   "status": "prüfen",
+   "freigabe": {
+    "von": "Fabian",
+    "am": "2026-12-30"
+   }
+  },
+  "stand": "2025",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "monatlich",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "hawaii",
+  "name": "DBEDT Hawaii: Besucher je Insel und Monat (Pressemitteilungen 2025) und Einwohner 2025",
+  "url": "https://dbedt.hawaii.gov/visitor/",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Nutzungsbedingungen des Staates Hawaii, Weitergabe zur Information erlaubt",
+   "url": "https://ets.hawaii.gov/?p=8794",
+   "status": "prüfen",
+   "freigabe": {
+    "von": "Fabian",
+    "am": "2026-12-30"
+   }
+  },
+  "stand": "2025",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "monatlich",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "neuseeland",
+  "name": "MBIE Neuseeland: Accommodation Data Programme, Übernachtungen je Bezirk und Monat",
+  "url": "https://teic.mbie.govt.nz/teiccategories/datareleases/adp/",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "CC BY 4.0",
+   "url": "https://www.mbie.govt.nz/copyright",
+   "status": "frei"
+  },
+  "stand": "2025",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "monatlich",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "neuseeland-einwohner",
+  "name": "Stats NZ: Einwohner der Bezirke im Juni 2025 (über Wikipedia)",
+  "url": "https://en.wikipedia.org/wiki/Territorial_authorities_of_New_Zealand",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+   "status": "frei"
+  },
+  "stand": "2025-06",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 36
+ },
+ {
+  "id": "temperatur",
+  "name": "Wikipedia: Tageshöchstwerte im Mittel 1991 bis 2020 (Nevsehir 1981 bis 2010) nach Angaben der Wetterdienste der Türkei, der USA und Neuseelands",
+  "url": "https://de.wikipedia.org/wiki/Antalya#Klima",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+   "status": "frei"
+  },
+  "stand": "2020",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "alle zehn Jahre",
+  "hoechstalterMonate": 180
  }
 ]

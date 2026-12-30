@@ -31,3 +31,6 @@
 | Gäste je Quadratkilometer in Großstädten | Paris und München wirken nicht mehr leerer, als sie sind | umgesetzt |
 | Entwicklung über viele Jahre | Einordnung | nicht umgesetzt: Werte je Kreis gibt es erst seit 2020, die Corona-Jahre verzerren den Verlauf |
 | Rangliste mit zehn Plätzen | | auf sechs gekürzt, damit die Seite übersichtlich bleibt |
+| Ziele außerhalb Europas: Türkei, Hawaii, Neuseeland | beliebte Fernziele fehlten | umgesetzt, von Hand gepflegt; für andere Länder keine brauchbaren Monatszahlen gefunden |
+| Rat für Wintermonate | bisher gab es im Winter keine Antwort | umgesetzt als leererer Nachbarmonat, mit Hinweis auf die Schneelage |
+| Kurtaxen und Eintritt der Städte | praktisch für die Planung | nicht umgesetzt: ändert sich je Ort und Jahr, unvollständig wäre es irreführend |

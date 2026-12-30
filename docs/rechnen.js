@@ -27,12 +27,21 @@ export function verbinde({ gebiete, monat, jahr, einwohner, klima, plattformen, 
   return ergebnis;
 }
 
+// Ziele außerhalb der Eurostat-Regionen. Türkei und Neuseeland nennen Übernachtungen je Monat, Hawaii die Zahl der
+// Gäste, die an einem durchschnittlichen Tag da sind. Sie zählen nicht für Stufen, Ränge und Vorschläge.
+export const verbindeFern = ({ fernziele, einwohner, flaeche, monatsjahr }) => fernziele.map(({ naechte, anwesend, ...ort }) => {
+  const einw = ort.einwohner ?? einwohner.find(e => e.g === ort.g).n, km2 = flaeche.find(e => e.g === ort.g)?.n;
+  const monate = naechte ?? anwesend.map((n, i) => n * tage(monatsjahr, i));
+  const gaeste = monate.map((n, i) => gaesteJe100(n, einw, tage(monatsjahr, i)));
+  return { ...ort, fern: true, einwohner: einw, naechte: monate.reduce((a, b) => a + b, 0), gaeste, jeKm2: km2 && gaeste.map(w => w * einw / 100 / km2) };
+});
+
 export function quantil(werte, anteil) {
   const s = [...werte].sort((a, b) => a - b), i = (s.length - 1) * anteil, u = Math.floor(i);
   return s[u] + ((s[u + 1] ?? s[u]) - s[u]) * (i - u);
 }
 
-export const kreise = daten => [...daten.values()].filter(e => e.g.length === 5);
+export const kreise = daten => [...daten.values()].filter(e => e.g.length === 5 && !e.fern);
 
 // Grenzen der Stufen aus allen Kreisen und Monaten.
 export const grenzen = (daten, anteile) => {
@@ -73,6 +82,15 @@ export function bessererMonat(ort, monat, { waermeMonat, leerer }) {
   if (aehnlich) return { ...aehnlich, kuehler: false };
   const naechster = ruhiger.filter(e => ort.waerme[e.monat] < ort.waerme[monat]).sort((a, b) => abstand(a.monat) - abstand(b.monat))[0];
   return naechster ? { ...naechster, kuehler: true } : null;
+}
+
+// Wo der Wärmevergleich nicht hilft: der leerste Monat kurz vor oder nach dem gewählten. Ohne Klimadaten
+// bis zu zwei Monate, in der Skisaison von Dezember bis März nur ein Monat innerhalb der Saison.
+export const skisaison = m => m === 11 || m <= 2;
+export function ruhigerNachbar(ort, monat, { leerer }) {
+  const winter = ort.waerme && skisaison(monat);
+  const bester = (winter ? [-1, 1] : [-2, -1, 1, 2]).map(d => (monat + d + 12) % 12).filter(m => !winter || skisaison(m)).map(m => ({ monat: m, gaeste: ort.gaeste[m] })).sort((a, b) => a.gaeste - b.gaeste)[0];
+  return bester.gaeste <= ort.gaeste[monat] * leerer ? bester : null;
 }
 
 // Ruhigere Kreise in der Nähe: gleiche Lage (Meer, Binnenland oder Großstadt), ähnliche Wärme im Monat und übers Jahr,

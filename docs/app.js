@@ -1,13 +1,18 @@
 import { standText, ueberfaellig, zuAlt } from "./aktuell.js";
-import { alternativen, bessererMonat, findeZiele, gaesteZwischen, grenzen, grenzenKm2, kommendeFerien, kreise, ohneAkzente, stufe, stufeVon, suche, verbinde, vollerAls } from "./rechnen.js";
+import { alternativen, bessererMonat, findeZiele, gaesteZwischen, grenzen, grenzenKm2, kommendeFerien, kreise, ohneAkzente, ruhigerNachbar, skisaison, stufe, stufeVon, suche, verbinde, verbindeFern, vollerAls } from "./rechnen.js";
 
 const $ = id => document.getElementById(id);
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const STUFEN = ["Ruhig", "Belebt", "Viel los", "Voll", "Sehr voll"];
-const BELIEBT = [["Mallorca", "ES532"], ["Sylt", "DEF07"], ["Rügen", "DE80L"], ["Südtirol", "ITH10"], ["Kreta", "EL43"], ["Istrien", "HR036"]];
+const BELIEBT = [["Mallorca", "ES532"], ["Sylt", "DEF07"], ["Rügen", "DE80L"], ["Südtirol", "ITH10"], ["Kreta", "EL43"], ["Istrien", "HR036"], ["Antalya", "TR611"]];
 // Teil der Karte, in dem es Daten gibt.
 const AUSSCHNITT = { x: 6, y: 20, breite: 814, hoehe: 866 };
 const MERKLISTE = 5;
+const FERN = {
+  tuerkei: "Amtliche Monatswerte für die ganze Provinz.",
+  neuseeland: "Amtliche Monatswerte für den ganzen Bezirk.",
+  hawaii: "Hawaii zählt alle Besucher, auch in Privatunterkünften. Die Werte liegen deshalb etwas höher als nach europäischer Zählung.",
+};
 const SVG = "http://www.w3.org/2000/svg";
 
 const zahl = n => n > 0 && n < 0.05 ? "unter 0,1" : n.toLocaleString("de-DE", { maximumFractionDigits: n < 9.95 ? 1 : 0 });
@@ -32,7 +37,7 @@ async function lade(datei) {
 let daten, regeln, grenze, grenzeKm2, ferien, laender, verzeichnis, jahr, karte;
 // titel: der gesuchte Ort, falls er anders heißt als sein Kreis.
 const zustand = { g: "ES532", titel: "", monat: 7, nah: false, raum: "", gemerkt: [], heimat: null };
-const land = e => laender[e.g.slice(0, 2)];
+const land = e => e.land ?? laender[e.g.slice(0, 2)];
 const stufeIm = (e, monat) => stufeVon(e, monat, grenze, grenzeKm2);
 const farbe = (e, monat) => `f${stufeIm(e, monat)}`;
 
@@ -53,7 +58,7 @@ function zeigeErgebnis(ort) {
   $("stufe").className = `stufe f${s}`;
   $("erklaerung").textContent = `Übernachtungsgäste kommen im ${MONATE[monat]} an einem durchschnittlichen Tag auf 100 Einwohner.${wert > 100 ? " Das sind mehr Gäste als Einheimische." : ""}`;
   const anteil = vollerAls(daten, wert, monat);
-  $("rang").textContent = anteil >= 50 ? `Voller als ${anteil} Prozent der Kreise und Regionen Europas. Deutschland insgesamt: ${zahl(deutschland()[monat])}.` : `Leerer als ${100 - anteil} Prozent der Kreise und Regionen Europas. Deutschland insgesamt: ${zahl(deutschland()[monat])}.`;
+  $("rang").textContent = anteil >= 50 ? `Voller als ${anteil === 100 ? "alle" : `${anteil} Prozent der`} Kreise und Regionen Europas. Deutschland insgesamt: ${zahl(deutschland()[monat])}.` : `Leerer als ${100 - anteil} Prozent der Kreise und Regionen Europas. Deutschland insgesamt: ${zahl(deutschland()[monat])}.`;
 
   if (ort.stadt && ort.jeKm2 && s > stufe(wert, grenze)) $("rang").textContent = `Je Einwohner wirkt das wenig. In der Großstadt kommen aber ${zahl(ort.jeKm2[monat])} Gäste auf jeden Quadratkilometer. Deshalb gilt sie hier als ${STUFEN[s].toLowerCase()}.`;
   zeigeZuhause(ort);
@@ -74,6 +79,7 @@ function zeigeErgebnis(ort) {
 
   const saetze = [`Daten für ${jahr}.`];
   if (ort.geschaetzt) saetze.push("Monatswerte geschätzt aus dem Jahreswert und dem Verlauf der größeren Region.");
+  if (ort.quelle) saetze.push(FERN[ort.quelle]);
   if (ort.vorjahr) {
     const w = (ort.naechte / ort.vorjahr - 1) * 100;
     saetze.push(Math.abs(w) < 0.5 ? "Kaum verändert gegenüber dem Vorjahr." : `${zahl(Math.abs(w))} Prozent ${w > 0 ? "mehr" : "weniger"} Übernachtungen als im Vorjahr.`);
@@ -134,6 +140,7 @@ function baueKarte(form) {
 function zeigeKarte(ort) {
   const { monat, nah } = zustand;
   $("kartentitel").textContent = `Europa im ${MONATE[monat]}`;
+  $("kartenhinweis").hidden = !ort.fern;
   const eigene = [...karte.punkte.keys()].filter(g => g.startsWith(ort.g)).map(g => daten.get(g));
   const mitte = eigene.length ? [eigene.reduce((s, e) => s + e.x, 0) / eigene.length, eigene.reduce((s, e) => s + e.y, 0) / eigene.length] : null;
   const breite = nah && mitte ? 230 : AUSSCHNITT.breite, hoehe = breite * AUSSCHNITT.hoehe / AUSSCHNITT.breite;
@@ -162,8 +169,11 @@ function zeile(e, unter) {
   return punkt;
 }
 
+const wetter = (ort, jetzt, dann) => ort.hoechst ? `Tagsüber sind es dort im Mittel ${ganz(ort.hoechst[dann])} statt ${ganz(ort.hoechst[jetzt])} Grad (${ort.messort}).`
+  : ort.waerme ? (ort.meer || ort.stadt ? "" : "Wer Ski fahren will, prüft bitte vorher die Schneelage.") : "Klimadaten fehlen uns hier, bitte prüfen Sie das Wetter.";
+
 function zeigeVorschlaege(ort) {
-  const { monat } = zustand, wert = ort.gaeste[monat], b = bessererMonat(ort, monat, regeln), ziel = $("monatstipp");
+  const { monat } = zustand, wert = ort.gaeste[monat], nachbar = !ort.waerme || skisaison(monat), b = nachbar ? ruhigerNachbar(ort, monat, regeln) : bessererMonat(ort, monat, regeln), ziel = $("monatstipp");
   if (b) {
     const weniger = Math.round((1 - b.gaeste / wert) * 100), tausch = element("div", undefined, "tausch");
     for (const [name, w, klasse] of [[MONATE[monat], wert, ""], [MONATE[b.monat], b.gaeste, "gut"]]) {
@@ -174,15 +184,20 @@ function zeigeVorschlaege(ort) {
     const knopf = element("button", `${MONATE[b.monat]} ansehen`, "knopf");
     knopf.type = "button";
     knopf.addEventListener("click", () => { zustand.monat = b.monat; zeige(); });
-    ziel.replaceChildren(element("p", `Im ${MONATE[b.monat]} sind ${weniger} Prozent weniger Gäste da, ${b.kuehler ? "es ist aber spürbar kühler. Ähnlich warm und deutlich leerer ist kein Monat" : "bei ähnlicher Wärme"}.`), tausch, knopf);
+    ziel.replaceChildren(element("p", nachbar ? `Im ${MONATE[b.monat]} sind ${weniger} Prozent weniger Gäste da als im ${MONATE[monat]}. ${wetter(ort, monat, b.monat)}` : `Im ${MONATE[b.monat]} sind ${weniger} Prozent weniger Gäste da, ${b.kuehler ? "es ist aber spürbar kühler. Ähnlich warm und deutlich leerer ist kein Monat" : "bei ähnlicher Wärme"}.`), tausch, knopf);
   } else {
     const ruhigster = ort.gaeste.indexOf(Math.min(...ort.gaeste));
-    const grund = !ort.waerme ? "Für dieses Ziel fehlen Klimadaten, deshalb vergleichen wir die Monate nicht."
-      : monat < 3 || monat > 9 ? "Im Winter entscheidet oft der Schnee. Dazu haben wir keine Daten und schlagen deshalb keinen anderen Monat vor."
+    const grund = nachbar && ort.waerme ? `Von Dezember bis März ist hier kein direkter Nachbarmonat deutlich leerer als der ${MONATE[monat]}.` : nachbar ? `Rund um den ${MONATE[monat]} ist hier kein Monat deutlich leerer.` : monat === 10 ? "Im November ist an vielen Orten Pause zwischen Sommer und Winter. Deshalb schlagen wir keinen anderen Monat vor."
         : `Kein ähnlich warmer Monat ist hier deutlich leerer als der ${MONATE[monat]}.`;
     ziel.replaceChildren(element("p", grund), element("p", ruhigster === monat ? `Der ${MONATE[monat]} ist hier der ruhigste Monat.` : `Am ruhigsten ist es im ${MONATE[ruhigster]} mit einem Wert von ${zahl(ort.gaeste[ruhigster])}.`, "grau leer"));
   }
 
+  $("wo").textContent = ort.fern ? "Weitere Fernziele" : "Ruhiger in der Nähe";
+  if (ort.fern) {
+    const andere = [...daten.values()].filter(e => e.fern && e.g !== ort.g).sort((a, b) => a.gaeste[monat] - b.gaeste[monat]);
+    $("wotext").textContent = `Gäste je 100 Einwohner im ${MONATE[monat]}, das leerste Ziel zuerst.`;
+    return $("alternativen").replaceChildren(...andere.slice(0, 5).map(e => zeile(e, land(e))));
+  }
   const liste = alternativen(daten, ort, monat, { ...regeln, anzahl: 3 });
   const lage = ort.stadt ? "Städte" : ort.g.length === 4 ? "Gegenden" : ort.meer ? "Gegenden am Meer" : "Gegenden im Binnenland";
   $("wotext").textContent = !liste.length ? `Im Umkreis von ${regeln.umkreis} Kilometern haben wir nichts Vergleichbares gefunden, das nur halb so voll ist.`
@@ -291,7 +306,10 @@ function baueSuche({ bekannt, orte }) {
   const liste = [];
   const eintrag = (n, g, art) => liste.push({ n, g, art, s: ohneAkzente(n), dichte: daten.has(g) ? daten.get(g).naechte / daten.get(g).einwohner : 0 });
   for (const { n, g } of bekannt) for (const c of g) eintrag(n, c, 0);
-  for (const e of daten.values()) eintrag(e.name, e.g, 1);
+  for (const e of daten.values()) {
+    eintrag(e.name, e.g, 1);
+    for (const n of e.orte ?? []) eintrag(n, e.g, 0);
+  }
   for (const [g, namen] of Object.entries(orte)) for (const n of namen) eintrag(n, g, 2);
   return liste.filter(e => daten.has(e.g));
 }
@@ -348,15 +366,17 @@ function zeigeTexte(quellen, werte) {
   $("stufentext").textContent = `Die Stufen vergleichen alle ${ganz(kreise(daten).length)} Gebiete und alle zwölf Monate miteinander. Belebt beginnt über ${p[0]} Prozent aller Werte, viel los über ${p[1]}, voll über ${p[2]} und sehr voll über ${p[3]} Prozent. Sie sagen nichts darüber, ob ein Ort Gäste gut verkraftet.`;
   $("stadttext").textContent = `Bei Großstädten vergleichen wir zusätzlich die Gäste je Quadratkilometer, nach denselben Anteilen. Es gilt die höhere Stufe.`;
   $("findmethode").textContent = `„Noch kein Ziel?“ nutzt dieselben Daten. Warm heißt: Kühlgradtage minus Heizgradtage ergeben mindestens ${zahl(w.warm)} Grad je Tag, wie im Sommer am Mittelmeer. Mild reicht bis ${zahl(w.mild)}, darunter ist es kühl. Je Region erscheint höchstens ein Ziel.`;
-  $("vorschlagstext").textContent = `Ähnliches Klima heißt: Heiz- und Kühlgradtage weichen im Mittel um höchstens ${zahl(w.waermeOrt)} Grad je Tag ab, zwischen zwei Monaten um höchstens ${zahl(w.waermeMonat)}. Das ist ein grobes Maß für die Wärme, keine Wettervorhersage. Wir schlagen nur Gegenden mit mindestens ${zahl(w.mindestNaechte)} Übernachtungen je Einwohner im Jahr vor, höchstens ${ganz(w.umkreis)} Kilometer entfernt und nach Entfernung sortiert. Ob ein Ort zu Ihnen passt, etwa mit Strand oder Bergen, prüfen Sie bitte selbst.`;
+  $("vorschlagstext").textContent = `Ähnliches Klima heißt: Heiz- und Kühlgradtage weichen im Mittel um höchstens ${zahl(w.waermeOrt)} Grad je Tag ab, zwischen zwei Monaten um höchstens ${zahl(w.waermeMonat)}. Das ist ein grobes Maß für die Wärme, keine Wettervorhersage. Von Dezember bis März vergleichen wir nur mit den Nachbarmonaten innerhalb dieser Zeit, denn zur Schneelage haben wir keine Daten. Wir schlagen nur Gegenden mit mindestens ${zahl(w.mindestNaechte)} Übernachtungen je Einwohner im Jahr vor, höchstens ${ganz(w.umkreis)} Kilometer entfernt und nach Entfernung sortiert. Ob ein Ort zu Ihnen passt, etwa mit Strand oder Bergen, prüfen Sie bitte selbst.`;
 }
 
 try {
-  const [gebiete, monat, jahreswerte, einwohner, klima, plattformen, flaeche, termine, orte, form, quellen, werte] = await Promise.all(
-    ["gebiete", "naechte-monat", "naechte-jahr", "einwohner", "klima", "plattformen", "flaeche", "ferien", "orte", "karte", "quellen", "werte"].map(lade));
+  const [gebiete, monat, jahreswerte, einwohner, klima, plattformen, flaeche, fernziele, termine, orte, form, quellen, werte] = await Promise.all(
+    ["gebiete", "naechte-monat", "naechte-jahr", "einwohner", "klima", "plattformen", "flaeche", "fernziele", "ferien", "orte", "karte", "quellen", "werte"].map(lade));
   jahr = quellen.find(q => q.id === "naechte-jahr").stand;
   regeln = Object.fromEntries(Object.entries(werte.werte).map(([name, w]) => [name, w.wert]));
-  daten = verbinde({ gebiete, monat, jahr: jahreswerte, einwohner, klima, plattformen, flaeche, monatsjahr: Number(quellen.find(q => q.id === "naechte-monat").stand) });
+  const monatsjahr = Number(quellen.find(q => q.id === "naechte-monat").stand);
+  daten = verbinde({ gebiete, monat, jahr: jahreswerte, einwohner, klima, plattformen, flaeche, monatsjahr });
+  for (const e of verbindeFern({ fernziele, einwohner, flaeche, monatsjahr: Number(quellen.find(q => q.id === "tuerkei").stand) })) daten.set(e.g, e);
   grenze = grenzen(daten, regeln.stufen);
   grenzeKm2 = grenzenKm2(daten, regeln.stufen);
   ferien = termine;

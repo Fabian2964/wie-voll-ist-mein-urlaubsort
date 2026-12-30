@@ -131,3 +131,23 @@ test("findet Ziele nach Lage und Klima", async ({ page }) => {
   await page.getByLabel("Reisemonat").selectOption("Januar");
   await expect(page.locator("#findtext")).toContainText("Dazu passt nichts");
 });
+
+test("zeigt Ziele außerhalb Europas", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("combobox", { name: "Urlaubsort" }).fill("bodrum");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#name")).toHaveText("Bodrum");
+  await expect(page.locator("#gebiet")).toContainText("Türkei");
+  await expect(page.locator("#kartenhinweis")).toBeVisible();
+  await expect(page.locator("#wo")).toHaveText("Weitere Fernziele");
+  await page.getByRole("button", { name: /Kauai/ }).or(page.locator("#alternativen button")).first().click();
+  await expect(page.locator("#alternativen li")).toHaveCount(5);
+  await page.goto("/#USMAU-12");
+  await expect(page.locator("#gebiet")).toContainText("Hawaii, USA");
+  await expect(page.locator("#monatstipp")).toContainText("Grad (Kahului)");
+  await page.goto("/#AT335-2");
+  await expect(page.locator("#monatstipp")).toContainText("Schneelage");
+  await page.getByRole("button", { name: "Kreta" }).click();
+  await expect(page.locator("#kartenhinweis")).toBeHidden();
+  await expect(page.locator("#wo")).toHaveText("Ruhiger in der Nähe");
+});
