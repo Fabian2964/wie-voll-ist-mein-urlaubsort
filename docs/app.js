@@ -184,7 +184,7 @@ function zeigeVorschlaege(ort) {
     const knopf = element("button", `${MONATE[b.monat]} ansehen`, "knopf");
     knopf.type = "button";
     knopf.addEventListener("click", () => { zustand.monat = b.monat; zeige(); });
-    ziel.replaceChildren(element("p", nachbar ? `Der ruhigste Monat rund um den ${MONATE[monat]} ist der ${MONATE[b.monat]}, mit ${weniger} Prozent weniger Gästen. ${wetter(ort, monat, b.monat)}` : `Im ${MONATE[b.monat]} sind ${weniger} Prozent weniger Gäste da, ${b.kuehler ? "es ist aber spürbar kühler. Ähnlich warm und deutlich leerer ist kein Monat" : "bei ähnlicher Wärme"}.`), tausch, knopf);
+    ziel.replaceChildren(element("p", nachbar ? `Im ${MONATE[b.monat]} sind ${weniger} Prozent weniger Gäste da als im ${MONATE[monat]}. ${wetter(ort, monat, b.monat)}` : `Im ${MONATE[b.monat]} sind ${weniger} Prozent weniger Gäste da, ${b.kuehler ? "es ist aber spürbar kühler. Ähnlich warm und deutlich leerer ist kein Monat" : "bei ähnlicher Wärme"}.`), tausch, knopf);
   } else {
     const ruhigster = ort.gaeste.indexOf(Math.min(...ort.gaeste));
     const grund = nachbar && ort.waerme ? `Von Dezember bis März ist hier kein direkter Nachbarmonat deutlich leerer als der ${MONATE[monat]}.` : nachbar ? `Rund um den ${MONATE[monat]} ist hier kein Monat deutlich leerer.` : monat === 10 ? "Im November ist an vielen Orten Pause zwischen Sommer und Winter. Deshalb schlagen wir keinen anderen Monat vor."
