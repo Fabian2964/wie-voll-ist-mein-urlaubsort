@@ -14,7 +14,7 @@
 <main>
 <header>
   <h1>Wie voll ist mein Urlaubsort?</h1>
-  <p>Sehen Sie für 34 Länder Europas, wann es am Ziel leerer wird und wo es in der Nähe ruhiger ist.</p>
+  <p>Sehen Sie für 34 Länder Europas, wann es am Ziel leerer wird und wo es ruhiger ist.</p>
 </header>
 <p id="warnung" class="karte warnung" role="status" hidden>Diese Daten sind älter als vorgesehen. Bitte nutzen Sie das Ergebnis nur als Anhaltspunkt.</p>
 
@@ -26,16 +26,21 @@
   </div>
   <p id="suchhinweis" class="hinweis" role="status"></p>
   <div id="beliebt" class="beliebt" role="group" aria-label="Beliebte Ziele"></div>
+  <button id="zumfinder" type="button" class="textknopf">Noch kein Ziel? Ruhige Orte finden</button>
 </form>
 
 <div class="spalten">
   <section class="karte ergebnis" aria-labelledby="name">
-    <h2 id="name">–</h2>
+    <div class="kopf eng">
+      <h2 id="name">–</h2>
+      <button id="merken" type="button" class="leise" aria-pressed="false">Merken</button>
+    </div>
     <p id="gebiet" class="grau"></p>
     <div aria-live="polite">
       <p class="gross"><span id="wert">–</span> <span id="stufe" class="stufe"></span></p>
       <p id="erklaerung"></p>
       <p id="rang" class="grau"></p>
+      <p id="zuhause" class="zuhause" hidden></p>
     </div>
     <fieldset id="monate">
       <legend>Gäste je 100 Einwohner nach Monat. Tippen Sie auf Ihren Reisemonat.</legend>
@@ -58,6 +63,15 @@
   </section>
 </div>
 
+<section id="vergleich" class="karte einzeln" aria-labelledby="vergleichstitel" hidden>
+  <div class="kopf">
+    <h2 id="vergleichstitel">Ihre Ziele im Vergleich</h2>
+    <button id="teilen" type="button" class="leise">Link kopieren</button>
+  </div>
+  <p id="vergleichstext" class="grau"></p>
+  <ul id="vergleichsliste" class="vergleich"></ul>
+</section>
+
 <div class="spalten">
   <section class="karte" aria-labelledby="wann">
     <h2 id="wann">Besserer Monat</h2>
@@ -67,6 +81,42 @@
     <h2 id="wo">Ruhiger in der Nähe</h2>
     <p id="wotext" class="grau"></p>
     <ol id="alternativen" class="liste"></ol>
+  </section>
+</div>
+
+<div class="spalten">
+  <section class="karte" aria-labelledby="ferientitel">
+    <h2 id="ferientitel">Ihre Ferien, Ihr Zuhause</h2>
+    <form id="heimform" class="klein" autocomplete="off" novalidate>
+      <label for="heim">Ihr Wohnort in Deutschland</label>
+      <div class="feld">
+        <input id="heim" type="text" role="combobox" aria-expanded="false" aria-controls="heimvorschlaege" aria-autocomplete="list" placeholder="z. B. Frankfurt am Main" enterkeyhint="done" spellcheck="false">
+        <ul id="heimvorschlaege" role="listbox" aria-label="Vorschläge" hidden></ul>
+      </div>
+      <p id="heimhinweis" class="hinweis" role="status"></p>
+    </form>
+    <p id="ferientext" class="grau">Sie sehen dann, in welchen Schulferien Ihr Ziel am leersten ist und wie voll es im Vergleich zu Hause ist.</p>
+    <ul id="ferien" class="liste ferien"></ul>
+    <p id="ferienhinweis" class="hinweis"></p>
+    <label class="schalter"><input id="heimmerken" type="checkbox"> Wohnort auf diesem Gerät merken</label>
+  </section>
+
+  <section class="karte" aria-labelledby="findetitel">
+    <h2 id="findetitel">Noch kein Ziel?</h2>
+    <form id="finder" class="finder" novalidate>
+      <div class="segment breit" role="radiogroup" aria-label="Lage">
+        <label><input type="radio" name="lage" value="meer" checked><span>Am Meer</span></label>
+        <label><input type="radio" name="lage" value="land"><span>Binnenland</span></label>
+        <label><input type="radio" name="lage" value="stadt"><span>Großstadt</span></label>
+      </div>
+      <div class="felder">
+        <label>Reisemonat<select id="findmonat"></select></label>
+        <label>Klima<select id="findklima"><option value="">Egal</option><option value="warm">Warm</option><option value="mild">Mild</option><option value="kuehl">Kühl</option></select></label>
+        <label>Höchstens<select id="findstufe"></select></label>
+      </div>
+    </form>
+    <p id="findtext" class="grau" role="status"></p>
+    <ol id="funde" class="liste"></ol>
   </section>
 </div>
 
@@ -89,14 +139,18 @@
   <h3>Wie genau das ist</h3>
   <p>Monatswerte veröffentlicht Eurostat nur für größere Regionen (NUTS 2), Jahreswerte auch für Kreise, Provinzen und Inseln (NUTS 3). Für diese verteilen wir den Jahreswert nach dem Monatsverlauf der größeren Region. Das ist eine Schätzung. An vier Küstenkreisen in Schleswig-Holstein, für die es Juliwerte vom Statistikamt Nord gibt, lag sie 2025 zwischen 15 Prozent zu niedrig und 6 Prozent zu hoch, in zwei Kreisen am Hamburger Rand rund 20 Prozent zu hoch. Einzelne Orte können deutlich vom Wert ihres Kreises abweichen, etwa ein Seebad vom Hinterland.</p>
   <h3>Was fehlt</h3>
-  <p>Gezählt werden Hotels, Pensionen, Ferienunterkünfte und Campingplätze. Kleine private Vermieter und Tagesausflügler, auch von Kreuzfahrtschiffen, sind nicht oder nur teilweise enthalten. Für Tirol meldet die nationale Statistik rund ein Viertel mehr Übernachtungen, für Schleswig-Holstein rund ein Zehntel. Übernachtungen über Online-Plattformen zeigen wir getrennt, weil sie sich mit der amtlichen Statistik überschneiden und nicht addiert werden dürfen. Für Großbritannien, die Türkei und Nordmazedonien gibt es keine aktuellen Zahlen.</p>
+  <p>Gezählt werden Hotels, Pensionen, Ferienunterkünfte und Campingplätze. Kleine private Vermieter und Tagesausflügler, auch von Kreuzfahrtschiffen, sind nicht oder nur teilweise enthalten. Für Tirol meldet die nationale Statistik rund ein Viertel mehr Übernachtungen, für Schleswig-Holstein rund ein Zehntel. Übernachtungen über Online-Plattformen zeigen wir getrennt, weil sie sich mit der amtlichen Statistik überschneiden und nicht addiert werden dürfen. Für Großbritannien, die Türkei und Nordmazedonien gibt es bei Eurostat keine aktuellen Zahlen je Region.</p>
   <h3>Stufen</h3>
   <p id="stufentext"></p>
+  <p id="stadttext"></p>
   <h3>Wie die Vorschläge entstehen</h3>
   <p id="vorschlagstext"></p>
+  <p id="findmethode"></p>
+  <h3>Ferien</h3>
+  <p>Für die Ferien 2027 mitteln wir die Monatswerte des Datenjahrs nach Tagen. Ostern und Pfingsten lagen 2025 später im Jahr als 2027. Die Werte für diese Ferien sind deshalb wahrscheinlich etwas zu niedrig. Einzelne freie Tage und sehr kurze Ferien zeigen wir nicht.</p>
   <h3>Quellen</h3>
   <ul id="quellen"></ul>
-  <p>Die Ortsnamen führen zum jeweiligen Kreis. Namen wurden für bekannte Ziele von Hand ins Deutsche übertragen. Ihre Eingaben bleiben auf Ihrem Gerät.</p>
+  <p>Die Ortsnamen führen zum jeweiligen Kreis. Namen wurden für bekannte Ziele von Hand ins Deutsche übertragen. Ihre Eingaben bleiben auf Ihrem Gerät. Den Wohnort speichern wir dort nur, wenn Sie es ankreuzen. Er steht nie im Link.</p>
 </details>
 </main>
 <script type="module" src="app.js"></script>

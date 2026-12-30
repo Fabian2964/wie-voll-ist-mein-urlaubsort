@@ -47,6 +47,13 @@ export function jahreswerte(liste, laenge) {
   return { stand: jahr, eintraege: Object.values(gebiete).filter(e => e.n !== undefined).sort(nachGebiet) };
 }
 
+// Jüngster Wert je Gebiet. Flächen ändern sich kaum, aber nicht jedes Jahr nennt jedes Gebiet.
+export function juengste(liste, laenge) {
+  const gebiete = {};
+  for (const z of liste) if (z.geo.length === laenge && !(gebiete[z.geo]?.time >= z.time)) gebiete[z.geo] = z;
+  return { stand: Object.values(gebiete).map(z => z.time).sort().at(-1), eintraege: Object.values(gebiete).map(z => ({ g: z.geo, n: z.wert })).sort(nachGebiet) };
+}
+
 export function monatswerte(liste) {
   const passend = liste.filter(z => z.geo.length === 4 && z.month !== "TOTAL"), jahr = vollesJahr(passend), gebiete = {};
   for (const z of passend) if (z.time === jahr) (gebiete[z.geo] ??= Array(12).fill(null))[MONATE.indexOf(z.month)] = z.wert;
@@ -74,6 +81,7 @@ const QUELLEN = [
   async () => ({ quelle: "naechte-jahr", datei: "naechte-jahr.json", ...jahreswerte(await eurostat("tour_occ_nin3", `c_resid=TOTAL&unit=NR&nace_r2=I551-I553&sinceTimePeriod=${ab}`, ["freq", "c_resid", "unit", "nace_r2", "geo", "time"]), [5]) }),
   async () => ({ quelle: "plattformen", datei: "plattformen.json", ...jahreswerte(await eurostat("tour_ce_oan3", `c_resid=TOTAL&indic_to=NGT_SP&sinceTimePeriod=${ab}`, ["freq", "indic_to", "c_resid", "unit", "geo", "time"]), [5]) }),
   async () => ({ quelle: "einwohner", datei: "einwohner.json", ...jahreswerte(await eurostat("demo_r_pjangrp3", `sex=T&age=TOTAL&sinceTimePeriod=${ab}`, ["freq", "sex", "unit", "age", "geo", "time"]), [2, 4, 5]) }),
+  async () => ({ quelle: "flaeche", datei: "flaeche.json", ...juengste(await eurostat("reg_area3", `landuse=TOTAL&unit=KM2&sinceTimePeriod=${ab - 2}`, ["freq", "landuse", "unit", "geo", "time"]), 5) }),
   async () => ({ quelle: "klima", datei: "klima.json", ...waermewerte(await eurostat("nrg_chddr2_m", `sinceTimePeriod=${ab - 4}-01`, ["freq", "unit", "indic_nrg", "geo", "time"])) }),
 ];
 

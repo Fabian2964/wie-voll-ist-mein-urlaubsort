@@ -19,3 +19,15 @@
 | Inside Airbnb für einzelne Städte | Ferienwohnungen je Stadt | nicht umgesetzt, Eurostat deckt ganz Europa ab |
 | Kurtaxen und Regeln der Städte | praktisch für die Planung | später, muss von Hand gepflegt werden |
 | Schneesicherheit, Strand, Berge | bessere Alternativen | später, braucht weitere Quelle |
+
+## Zweiter Durchgang (30. Dezember 2026)
+
+| Vorschlag | Nutzen für den Leser | Umgesetzt oder Grund dagegen |
+|---|---|---|
+| Ziel finden nach Lage, Monat, Klima und Stufe | Antwort auch ohne festes Ziel und für die 194 von 475 touristischen Gebieten, die im August keine ruhigere Alternative in der Nähe haben | umgesetzt |
+| Schulferien des eigenen Bundeslands | Familien sehen, welche Ferien am Ziel am leersten sind | umgesetzt |
+| Vergleich mit dem Wohnort | macht die Zahl greifbar | umgesetzt, ein Eingabefeld zusammen mit den Ferien |
+| Ziele merken und vergleichen, als Link teilen | gemeinsame Entscheidung | umgesetzt, erscheint erst nach dem ersten Merken |
+| Gäste je Quadratkilometer in Großstädten | Paris und München wirken nicht mehr leerer, als sie sind | umgesetzt |
+| Entwicklung über viele Jahre | Einordnung | nicht umgesetzt: Werte je Kreis gibt es erst seit 2020, die Corona-Jahre verzerren den Verlauf |
+| Rangliste mit zehn Plätzen | | auf sechs gekürzt, damit die Seite übersichtlich bleibt |

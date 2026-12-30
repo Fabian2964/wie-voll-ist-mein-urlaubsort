@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { alternativen, bessererMonat, gaesteJe100, grenzen, kilometer, quantil, stufe, suche, tage, verbinde, vollerAls } from "../docs/rechnen.js";
-import { jahreswerte, monatswerte, vollesJahr, waermewerte, zeilen } from "../werkzeug/laden.mjs";
+import { alternativen, bessererMonat, findeZiele, gaesteJe100, gaesteZwischen, grenzen, kilometer, kommendeFerien, quantil, stufe, stufeVon, suche, tage, verbinde, vollerAls } from "../docs/rechnen.js";
+import { jahreswerte, juengste, monatswerte, vollesJahr, waermewerte, zeilen } from "../werkzeug/laden.mjs";
 
 const nah = (ist, soll, toleranz) => assert.ok(Math.abs(ist - soll) <= toleranz, `${ist} statt ${soll}`);
 const json = datei => JSON.parse(readFileSync(new URL(`../docs/daten/${datei}.json`, import.meta.url)));
@@ -109,4 +109,53 @@ test("echte Daten sind in sich stimmig", () => {
   const g = grenzen(d, json("werte").werte.stufen.wert);
   assert.deepEqual(g, [...g].sort((a, b) => a - b));
   for (const { n, g: codes } of json("orte").bekannt) for (const c of codes) assert.ok(d.has(c), `${n}: ${c} fehlt`);
+});
+
+test("zählt in Großstädten auch die Gäste je Quadratkilometer", () => {
+  const leer = Array(12).fill(1), voll = Array(12).fill(50);
+  assert.equal(stufeVon({ gaeste: leer, jeKm2: voll, stadt: 1 }, 7, [5], [10]), 1);
+  assert.equal(stufeVon({ gaeste: leer, jeKm2: voll }, 7, [5], [10]), 0);
+  assert.equal(stufeVon({ gaeste: leer, stadt: 1 }, 7, [5], [10]), 0);
+});
+
+test("mittelt Ferien nach Tagen und lässt vergangene und kurze weg", () => {
+  const ort = { gaeste: [0, 0, 0, 0, 0, 10, 20, 0, 0, 0, 0, 40] };
+  nah(gaesteZwischen(ort, "2027-06-29", "2027-07-02"), 15, 1e-9);
+  nah(gaesteZwischen(ort, "2027-12-31", "2028-01-01"), 20, 1e-9);
+  const ferien = [["Winter", "2027-02-01", "2027-02-06"], ["Pfingsten", "2027-05-18", "2027-05-18"], ["Sommer", "2027-07-01", "2027-08-14"]];
+  assert.deepEqual(kommendeFerien(ferien, "2027-02-07", 4).map(f => f.name), ["Sommer"]);
+  assert.deepEqual(kommendeFerien(ferien, "2027-02-06", 4).map(f => f.name), ["Winter", "Sommer"]);
+});
+
+test("findet Ziele nach Lage, Klima und Stufe", () => {
+  const daten = fiktiv(), finder = { ...regeln, warm: 1, mild: -3 };
+  const suche = wahl => findeZiele(daten, { monat: 7, lage: "meer", klima: "", hoechstens: 9, anzahl: 5, ...wahl }, finder, [5], [5]).map(e => e.name);
+  assert.deepEqual(suche({}), ["Leer"]); // Höchstens eines je Region, das leerste zuerst.
+  assert.deepEqual(suche({ lage: "land" }), ["Berg"]);
+  assert.deepEqual(suche({ klima: "kuehl" }), []);
+  assert.deepEqual(suche({ klima: "warm" }), ["Leer"]);
+  assert.deepEqual(suche({ heimat: { g: "XX112", lon: 10.5, lat: 50 } }), ["Voll"]);
+});
+
+test("Ferientermine sind vollständig und in der richtigen Reihenfolge", () => {
+  const ferien = json("ferien");
+  assert.equal(ferien.length, 16);
+  for (const { g, f } of ferien) {
+    assert.match(g, /^DE[1-9A-G]$/);
+    assert.ok(["Sommer", "Herbst"].every(n => f.some(x => x[0] === n)), g);
+    const sommer = f.find(x => x[0] === "Sommer"), wochen = (Date.parse(sommer[2]) - Date.parse(sommer[1])) / 6048e5;
+    assert.ok(wochen > 5 && wochen < 7, `${g}: ${wochen} Wochen`);
+    f.reduce((vorher, [, von, bis]) => { assert.ok(von > vorher && bis >= von, `${g} ${von}`); return bis; }, "");
+  }
+});
+
+test("Fläche und Gäste je Quadratkilometer sind für fast alle Großstädte da", () => {
+  const mit = new Set(json("flaeche").map(e => e.g)), staedte = json("gebiete").filter(e => e.stadt);
+  assert.ok(staedte.filter(e => mit.has(e.g)).length / staedte.length > 0.95);
+  nah(json("flaeche").find(e => e.g === "DE300").n, 891, 3); // Berlin, amtlich 891 Quadratkilometer
+});
+
+test("nimmt je Gebiet die jüngste Fläche", () => {
+  const liste = [["XX111", "2020", 1], ["XX111", "2024", 2], ["XX112", "2021", 3], ["XX11", "2024", 9]].map(([geo, time, wert]) => ({ geo, time, wert }));
+  assert.deepEqual(juengste(liste, 5), { stand: "2024", eintraege: [{ g: "XX111", n: 2 }, { g: "XX112", n: 3 }] });
 });

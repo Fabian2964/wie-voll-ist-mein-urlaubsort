@@ -75,6 +75,21 @@
   "hoechstalterMonate": 24
  },
  {
+  "id": "flaeche",
+  "name": "Eurostat: Fläche nach NUTS-3-Region (reg_area3)",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/reg_area3/default/table?lang=de",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Weiterverwendung mit Quellenangabe erlaubt, auch gewerblich",
+   "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "frei"
+  },
+  "stand": "2026",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 60
+ },
+ {
   "id": "gemeinden",
   "name": "Eurostat: Gemeinden und ihre NUTS-3-Region, Ausgabe 2026 (LAU)",
   "url": "https://ec.europa.eu/eurostat/web/nuts/local-administrative-units",
@@ -118,5 +133,20 @@
   "abgerufen": "2026-12-26",
   "rhythmus": "unregelmäßig",
   "hoechstalterMonate": 240
+ },
+ {
+  "id": "ferien",
+  "name": "Kultusministerkonferenz: Schulferien (Herbst und Weihnachten 2027 nach schulferien-deutschland.org und kalenderpedia.de)",
+  "url": "https://www.kmk.org/service/ferienregelung/ferienkalender.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliche Termine, von Hand übernommen",
+   "url": "https://www.kmk.org/service/ferienregelung.html",
+   "status": "frei"
+  },
+  "stand": "2027",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 12
  }
 ]

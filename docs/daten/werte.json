@@ -9,6 +9,10 @@
     "halb": { "wert": 0.5, "einheit": "Eine ruhigere Alternative hat höchstens diesen Anteil der Gäste je Einwohner. Eigene Festlegung.", "quellen": ["naechte-jahr"] },
     "mindestNaechte": { "wert": 5, "einheit": "Übernachtungen je Einwohner im Jahr, ab denen ein Kreis als touristisch erschlossen gilt. Eigene Festlegung.", "quellen": ["naechte-jahr", "einwohner"] },
     "umkreis": { "wert": 600, "einheit": "Kilometer Luftlinie, in denen Alternativen gesucht werden. Eigene Festlegung.", "quellen": ["geonames"] },
-    "grossstadt": { "wert": 200000, "einheit": "Einwohner, ab denen eine Stadt als Alternative zu einer anderen Stadt gezeigt wird. Eigene Festlegung.", "quellen": ["einwohner"] }
+    "grossstadt": { "wert": 200000, "einheit": "Einwohner, ab denen eine Stadt als Alternative zu einer anderen Stadt gezeigt wird. Eigene Festlegung.", "quellen": ["einwohner"] },
+    "mindestStadt": { "wert": 2.5, "einheit": "Übernachtungen je Einwohner im Jahr, ab denen eine Großstadt in der Zielsuche erscheint. Eigene Festlegung.", "quellen": ["naechte-jahr", "einwohner"] },
+    "warm": { "wert": 1, "einheit": "Wärmewert je Tag, ab dem ein Monat in der Zielsuche als warm gilt. Eigene Festlegung.", "quellen": ["klima"] },
+    "mild": { "wert": -3, "einheit": "Wärmewert je Tag, ab dem ein Monat in der Zielsuche als mild gilt, darunter kühl. Eigene Festlegung.", "quellen": ["klima"] },
+    "ferienTage": { "wert": 4, "einheit": "Kalendertage, ab denen freie Tage als Ferien gezeigt werden. Eigene Festlegung.", "quellen": ["ferien"] }
   }
 }

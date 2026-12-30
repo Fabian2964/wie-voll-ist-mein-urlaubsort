@@ -44,7 +44,7 @@ test("sendet nichts nach außen", async ({ page }) => {
 test("findet einen Ort und zeigt seine Werte", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#name")).toHaveText("Mallorca");
-  await page.getByRole("combobox").fill("westerl");
+  await page.getByRole("combobox", { name: "Urlaubsort" }).fill("westerl");
   await expect(page.getByRole("option").first()).toContainText("Nordfriesland");
   await page.keyboard.press("Enter");
   await expect(page.locator("#name")).toHaveText("Westerland");
@@ -63,8 +63,8 @@ test("wechselt den Monat, die Karte und die Rangliste", async ({ page }) => {
   await page.keyboard.press("ArrowLeft");
   await expect(page.locator("#kartentitel")).toHaveText("Europa im Oktober");
   await page.getByLabel("Umgebung").check();
-  await page.getByLabel("Deutschland").check();
-  await expect(page.locator("#rangliste li")).toHaveCount(10);
+  await page.getByRole("radio", { name: "Deutschland" }).check();
+  await expect(page.locator("#rangliste li")).toHaveCount(6);
   await expect(page.locator("#rangliste small").first()).toContainText("Deutschland");
 });
 
@@ -80,7 +80,7 @@ test("öffnet eine ruhigere Alternative und den besseren Monat", async ({ page }
 
 test("sagt, wenn ein Ort unbekannt ist", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("combobox").fill("xyzxyz");
+  await page.getByRole("combobox", { name: "Urlaubsort" }).fill("xyzxyz");
   await expect(page.locator("#suchhinweis")).toContainText("kennen wir nicht");
 });
 
@@ -89,7 +89,45 @@ test("zeigt Treffer, wenn schon vor dem Laden der Daten getippt wurde", async ({
   const warten = new Promise(r => { weiter = r; });
   await page.route("**/daten/orte.json", async route => { await warten; await route.continue(); });
   await page.goto("/");
-  await page.getByRole("combobox").fill("westerl");
+  await page.getByRole("combobox", { name: "Urlaubsort" }).fill("westerl");
   weiter();
   await expect(page.getByRole("option").first()).toContainText("Nordfriesland");
+});
+
+test("zeigt Ferien und den Vergleich mit zu Hause, speichert den Wohnort nur auf Wunsch", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Ihr Wohnort in Deutschland").fill("frankfurt am");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#zuhause")).toContainText("Frankfurt am Main");
+  await expect(page.locator("#ferientext")).toContainText("Hessen");
+  await expect(page).not.toHaveURL(/DE712/);
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  await page.getByLabel("Wohnort auf diesem Gerät merken").check();
+  await page.reload();
+  await expect(page.locator("#zuhause")).toContainText("Frankfurt am Main");
+  await page.getByLabel("Wohnort auf diesem Gerät merken").uncheck();
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
+test("merkt Ziele, vergleicht sie und nimmt sie in den Link auf", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Merken" }).click();
+  await page.getByRole("button", { name: "Kreta" }).click();
+  await expect(page.locator("#vergleichsliste li")).toHaveCount(2);
+  await expect(page).toHaveURL(/#EL43-8\+ES532$/);
+  await page.reload();
+  await expect(page.locator("#vergleichsliste li")).toHaveCount(2);
+  await page.getByRole("button", { name: "Mallorca entfernen" }).click();
+  await expect(page.locator("#vergleich")).toBeHidden();
+});
+
+test("findet Ziele nach Lage und Klima", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#funde li").first()).toBeVisible();
+  await page.getByLabel("Klima").selectOption("warm");
+  await page.getByLabel("Reisemonat").selectOption("Juli");
+  await expect(page.locator("#funde li").first()).toBeVisible();
+  await expect(page).toHaveURL(/-7$/);
+  await page.getByLabel("Reisemonat").selectOption("Januar");
+  await expect(page.locator("#findtext")).toContainText("Dazu passt nichts");
 });
