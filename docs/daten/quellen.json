@@ -157,7 +157,11 @@
   "lizenz": {
    "name": "keine freie Lizenz genannt, Einzelwerte mit Quellenangabe",
    "url": "https://yigm.ktb.gov.tr/",
-   "status": "prüfen"
+   "status": "prüfen",
+   "freigabe": {
+    "von": "Fabian",
+    "am": "2026-12-30"
+   }
   },
   "stand": "2025",
   "abgerufen": "2026-12-30",
@@ -172,7 +176,11 @@
   "lizenz": {
    "name": "Nutzungsbedingungen des Staates Hawaii, Weitergabe zur Information erlaubt",
    "url": "https://ets.hawaii.gov/?p=8794",
-   "status": "prüfen"
+   "status": "prüfen",
+   "freigabe": {
+    "von": "Fabian",
+    "am": "2026-12-30"
+   }
   },
   "stand": "2025",
   "abgerufen": "2026-12-30",

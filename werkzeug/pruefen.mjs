@@ -34,7 +34,9 @@ export function pruefe(wurzel, stufe, heute = new Date()) {
     if (!["Hauptdaten", "Ergänzung"].includes(q.rolle)) fehler.push(`Quelle ${q.id}: Rolle muss Hauptdaten oder Ergänzung sein`);
     if (!/^https:\/\//.test(q.url)) fehler.push(`Quelle ${q.id}: Adresse muss mit https:// beginnen`);
     if (!q.lizenz?.name || !q.lizenz.url) fehler.push(`Quelle ${q.id}: Lizenz mit Namen und Link fehlt`);
-    if (q.lizenz?.status !== "frei") vorOnline.push(`Quelle ${q.id}: Lizenz ist nicht als frei geklärt (${q.lizenz?.status ?? "ohne Angabe"})`);
+    // Ohne freie Lizenz nur mit Fabians Entscheidung für genau diese Quelle.
+    if (q.lizenz?.freigabe?.von && q.lizenz.freigabe.am) hinweise.push(`Quelle ${q.id}: Lizenz ungeklärt, von ${q.lizenz.freigabe.von} am ${q.lizenz.freigabe.am} freigegeben`);
+    else if (q.lizenz?.status !== "frei") vorOnline.push(`Quelle ${q.id}: Lizenz ist nicht als frei geklärt (${q.lizenz?.status ?? "ohne Angabe"})`);
     if (Number.isNaN(alterMonate(q.stand, heute))) fehler.push(`Quelle ${q.id}: Stand „${q.stand}“ ist kein Datum`);
     else if (zuAlt(q, heute)) (q.rolle === "Hauptdaten" ? fehler : hinweise).push(`Quelle ${q.id}: Stand ${q.stand} ist älter als ${q.hoechstalterMonate} Monate`);
     if (q.rolle === "Hauptdaten" && q.hoechstalterMonate > HOECHSTENS) fehler.push(`Quelle ${q.id}: Hauptdaten dürfen höchstens ${HOECHSTENS} Monate alt sein`);
