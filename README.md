@@ -11,7 +11,7 @@ Hauptquelle ist die Schnittstelle von Eurostat (JSON-stat, ohne Schlüssel). Sie
 - je Monat für 268 Regionen (NUTS 2)
 - je Jahr für 1.249 Kreise, Provinzen und Inseln (NUTS 3)
 
-Neue Jahre erscheinen meist im Herbst. `laden.mjs` übernimmt ein Jahr erst, wenn es für 95 Prozent der Gebiete vorliegt. Es fehlen Großbritannien, die Türkei und Nordmazedonien, für die Kanaren, Madeira und die Azoren fehlen Klimadaten.
+Neue Jahre erscheinen meist im Herbst. `laden.mjs` übernimmt ein Jahr erst, wenn es für 95 Prozent der Gebiete vorliegt. Es fehlen Großbritannien und Nordmazedonien, für die Kanaren, Madeira und die Azoren fehlen Klimadaten.
 
 Monatswerte der Kreise sind geschätzt: Jahreswert mal Monatsanteil der Region. Prüfung in `recherche/datenpruefung.md`.
 
@@ -41,6 +41,10 @@ Bei einem neuen Berichtsjahr überspringt ein Test die Vergleichswerte für 2025
 ## Ferien pflegen
 
 `docs/daten/ferien.json` ist von Hand gepflegt. Neue Termine veröffentlicht die [Kultusministerkonferenz](https://www.kmk.org/service/ferienregelung/ferienkalender.html). Vor Ablauf des Kalenderjahrs das nächste Jahr ergänzen.
+
+## Fernziele pflegen
+
+`docs/daten/fernziele.json` ist von Hand gepflegt: acht türkische Provinzen (Übernachtungen je Monat, Blatt „İl“ der [Monatsbulletins](https://yigm.ktb.gov.tr/TR-394169/2025.html)) und vier Inselgebiete Hawaiis („average daily census“ aus den Pressemitteilungen des [DBEDT](https://dbedt.hawaii.gov/visitor/)). Einwohner und Flächen der Provinzen kommen von Eurostat. Ein neues Jahr immer für alle Ziele zugleich eintragen, dann den Stand in `quellen.json` und die Vergleichswerte im Test. Beide Stellen nennen keine freie Lizenz im engeren Sinn.
 
 ## Später
 

@@ -77,3 +77,12 @@ Das Statistikamt Nord veröffentlicht Monate auch je Kreis. Jahreswert des Kreis
 - Güte der Schätzung außerhalb von Schleswig-Holstein, besonders in Regionen mit Küste und Bergland zugleich. Die Seite kennzeichnet geschätzte Werte.
 - Zuordnung der rund 26.000 Ortsnamen: aus Eurostats Gemeindetabelle und amtlichen Schlüsseln, nur in Stichproben angesehen. Von Hand gesetzte Urlaubsziele stehen in `werkzeug/gebiete/namen.json`.
 - Vorschläge beruhen auf Wärme, Lage und Entfernung. Ob eine Gegend touristisch wirklich ähnlich ist, hat niemand redaktionell geprüft.
+
+## Ziele außerhalb Europas (30.12.2026)
+
+- **Türkei:** Die Summe der 81 Provinzen ergibt in allen zwölf Monatsbulletins 2025 genau den Landeswert. Die zwölf Monate ergeben für alle acht Provinzen genau den Jahreswert aus dem Jahresbulletin.
+- **Hawaii:** Das Mittel der zwölf ersten Monatsmeldungen weicht je Insel höchstens 0,3 Prozent vom Jahreswert ab, den die Meldung für Dezember 2025 nennt. Die Behörde hatte einzelne Monate nachträglich berichtigt.
+- **Vergleichbarkeit:** Hawaii zählt anwesende Besucher einschließlich Privatunterkünften, die Türkei Übernachtungen in Betrieben mit Betriebs- oder einfacher Tourismusbescheinigung.
+- **Rechte:** Das türkische Ministerium nennt keine Weiterverwendungsregel und behält sich alle Rechte vor. Hawaii erlaubt das Ansehen, Kopieren und Weitergeben für persönliche oder informierende Zwecke. Rechtlich geprüft ist beides nicht.
+- **Weggelassen, Malediven:** Monatliche Übernachtungen für 2025 fanden wir nur für Januar. Die Hotels liegen meist auf sonst unbewohnten Inseln, deshalb sagt ein Wert je Einwohner dort wenig.
+- **Weggelassen, Ägypten, Tunesien, Marokko, Thailand, Dubai:** keine direkt nutzbaren Monatszahlen je Urlaubsregion gefunden.

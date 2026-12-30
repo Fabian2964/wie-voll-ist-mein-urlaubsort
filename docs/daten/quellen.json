@@ -148,5 +148,35 @@
   "abgerufen": "2026-12-30",
   "rhythmus": "jährlich",
   "hoechstalterMonate": 12
+ },
+ {
+  "id": "tuerkei",
+  "name": "Türkisches Ministerium für Kultur und Tourismus: Übernachtungen je Provinz und Monat (Monatsbulletins 2025)",
+  "url": "https://yigm.ktb.gov.tr/TR-394169/2025.html",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "keine freie Lizenz genannt, Einzelwerte mit Quellenangabe",
+   "url": "https://yigm.ktb.gov.tr/",
+   "status": "prüfen"
+  },
+  "stand": "2025",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "monatlich",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "hawaii",
+  "name": "DBEDT Hawaii: Besucher je Insel und Monat (Pressemitteilungen 2025) und Einwohner 2025",
+  "url": "https://dbedt.hawaii.gov/visitor/",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Nutzungsbedingungen des Staates Hawaii, Weitergabe zur Information erlaubt",
+   "url": "https://ets.hawaii.gov/?p=8794",
+   "status": "prüfen"
+  },
+  "stand": "2025",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "monatlich",
+  "hoechstalterMonate": 24
  }
 ]

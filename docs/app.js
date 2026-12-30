@@ -1,13 +1,17 @@
 import { standText, ueberfaellig, zuAlt } from "./aktuell.js";
-import { alternativen, bessererMonat, findeZiele, gaesteZwischen, grenzen, grenzenKm2, kommendeFerien, kreise, ohneAkzente, stufe, stufeVon, suche, verbinde, vollerAls } from "./rechnen.js";
+import { alternativen, bessererMonat, findeZiele, gaesteZwischen, grenzen, grenzenKm2, kommendeFerien, kreise, ohneAkzente, stufe, stufeVon, suche, verbinde, verbindeFern, vollerAls } from "./rechnen.js";
 
 const $ = id => document.getElementById(id);
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const STUFEN = ["Ruhig", "Belebt", "Viel los", "Voll", "Sehr voll"];
-const BELIEBT = [["Mallorca", "ES532"], ["Sylt", "DEF07"], ["Rügen", "DE80L"], ["Südtirol", "ITH10"], ["Kreta", "EL43"], ["Istrien", "HR036"]];
+const BELIEBT = [["Mallorca", "ES532"], ["Sylt", "DEF07"], ["Rügen", "DE80L"], ["Südtirol", "ITH10"], ["Kreta", "EL43"], ["Istrien", "HR036"], ["Antalya", "TR611"]];
 // Teil der Karte, in dem es Daten gibt.
 const AUSSCHNITT = { x: 6, y: 20, breite: 814, hoehe: 866 };
 const MERKLISTE = 5;
+const FERN = {
+  tuerkei: "Amtliche Monatswerte für die ganze Provinz.",
+  hawaii: "Hawaii zählt alle Besucher, auch in Privatunterkünften. Die Werte liegen deshalb etwas höher als nach europäischer Zählung.",
+};
 const SVG = "http://www.w3.org/2000/svg";
 
 const zahl = n => n > 0 && n < 0.05 ? "unter 0,1" : n.toLocaleString("de-DE", { maximumFractionDigits: n < 9.95 ? 1 : 0 });
@@ -32,7 +36,7 @@ async function lade(datei) {
 let daten, regeln, grenze, grenzeKm2, ferien, laender, verzeichnis, jahr, karte;
 // titel: der gesuchte Ort, falls er anders heißt als sein Kreis.
 const zustand = { g: "ES532", titel: "", monat: 7, nah: false, raum: "", gemerkt: [], heimat: null };
-const land = e => laender[e.g.slice(0, 2)];
+const land = e => e.land ?? laender[e.g.slice(0, 2)];
 const stufeIm = (e, monat) => stufeVon(e, monat, grenze, grenzeKm2);
 const farbe = (e, monat) => `f${stufeIm(e, monat)}`;
 
@@ -74,6 +78,7 @@ function zeigeErgebnis(ort) {
 
   const saetze = [`Daten für ${jahr}.`];
   if (ort.geschaetzt) saetze.push("Monatswerte geschätzt aus dem Jahreswert und dem Verlauf der größeren Region.");
+  if (ort.quelle) saetze.push(FERN[ort.quelle]);
   if (ort.vorjahr) {
     const w = (ort.naechte / ort.vorjahr - 1) * 100;
     saetze.push(Math.abs(w) < 0.5 ? "Kaum verändert gegenüber dem Vorjahr." : `${zahl(Math.abs(w))} Prozent ${w > 0 ? "mehr" : "weniger"} Übernachtungen als im Vorjahr.`);
@@ -134,6 +139,7 @@ function baueKarte(form) {
 function zeigeKarte(ort) {
   const { monat, nah } = zustand;
   $("kartentitel").textContent = `Europa im ${MONATE[monat]}`;
+  $("kartenhinweis").hidden = !ort.fern;
   const eigene = [...karte.punkte.keys()].filter(g => g.startsWith(ort.g)).map(g => daten.get(g));
   const mitte = eigene.length ? [eigene.reduce((s, e) => s + e.x, 0) / eigene.length, eigene.reduce((s, e) => s + e.y, 0) / eigene.length] : null;
   const breite = nah && mitte ? 230 : AUSSCHNITT.breite, hoehe = breite * AUSSCHNITT.hoehe / AUSSCHNITT.breite;
@@ -183,6 +189,12 @@ function zeigeVorschlaege(ort) {
     ziel.replaceChildren(element("p", grund), element("p", ruhigster === monat ? `Der ${MONATE[monat]} ist hier der ruhigste Monat.` : `Am ruhigsten ist es im ${MONATE[ruhigster]} mit einem Wert von ${zahl(ort.gaeste[ruhigster])}.`, "grau leer"));
   }
 
+  $("wo").textContent = ort.fern ? "Weitere Fernziele" : "Ruhiger in der Nähe";
+  if (ort.fern) {
+    const andere = [...daten.values()].filter(e => e.fern && e.g !== ort.g).sort((a, b) => a.gaeste[monat] - b.gaeste[monat]);
+    $("wotext").textContent = `Gäste je 100 Einwohner im ${MONATE[monat]}, das leerste Ziel zuerst.`;
+    return $("alternativen").replaceChildren(...andere.slice(0, 5).map(e => zeile(e, land(e))));
+  }
   const liste = alternativen(daten, ort, monat, { ...regeln, anzahl: 3 });
   const lage = ort.stadt ? "Städte" : ort.g.length === 4 ? "Gegenden" : ort.meer ? "Gegenden am Meer" : "Gegenden im Binnenland";
   $("wotext").textContent = !liste.length ? `Im Umkreis von ${regeln.umkreis} Kilometern haben wir nichts Vergleichbares gefunden, das nur halb so voll ist.`
@@ -291,7 +303,10 @@ function baueSuche({ bekannt, orte }) {
   const liste = [];
   const eintrag = (n, g, art) => liste.push({ n, g, art, s: ohneAkzente(n), dichte: daten.has(g) ? daten.get(g).naechte / daten.get(g).einwohner : 0 });
   for (const { n, g } of bekannt) for (const c of g) eintrag(n, c, 0);
-  for (const e of daten.values()) eintrag(e.name, e.g, 1);
+  for (const e of daten.values()) {
+    eintrag(e.name, e.g, 1);
+    for (const n of e.orte ?? []) eintrag(n, e.g, 0);
+  }
   for (const [g, namen] of Object.entries(orte)) for (const n of namen) eintrag(n, g, 2);
   return liste.filter(e => daten.has(e.g));
 }
@@ -352,11 +367,13 @@ function zeigeTexte(quellen, werte) {
 }
 
 try {
-  const [gebiete, monat, jahreswerte, einwohner, klima, plattformen, flaeche, termine, orte, form, quellen, werte] = await Promise.all(
-    ["gebiete", "naechte-monat", "naechte-jahr", "einwohner", "klima", "plattformen", "flaeche", "ferien", "orte", "karte", "quellen", "werte"].map(lade));
+  const [gebiete, monat, jahreswerte, einwohner, klima, plattformen, flaeche, fernziele, termine, orte, form, quellen, werte] = await Promise.all(
+    ["gebiete", "naechte-monat", "naechte-jahr", "einwohner", "klima", "plattformen", "flaeche", "fernziele", "ferien", "orte", "karte", "quellen", "werte"].map(lade));
   jahr = quellen.find(q => q.id === "naechte-jahr").stand;
   regeln = Object.fromEntries(Object.entries(werte.werte).map(([name, w]) => [name, w.wert]));
-  daten = verbinde({ gebiete, monat, jahr: jahreswerte, einwohner, klima, plattformen, flaeche, monatsjahr: Number(quellen.find(q => q.id === "naechte-monat").stand) });
+  const monatsjahr = Number(quellen.find(q => q.id === "naechte-monat").stand);
+  daten = verbinde({ gebiete, monat, jahr: jahreswerte, einwohner, klima, plattformen, flaeche, monatsjahr });
+  for (const e of verbindeFern({ fernziele, einwohner, flaeche, monatsjahr: Number(quellen.find(q => q.id === "tuerkei").stand) })) daten.set(e.g, e);
   grenze = grenzen(daten, regeln.stufen);
   grenzeKm2 = grenzenKm2(daten, regeln.stufen);
   ferien = termine;

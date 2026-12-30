@@ -27,12 +27,21 @@ export function verbinde({ gebiete, monat, jahr, einwohner, klima, plattformen, 
   return ergebnis;
 }
 
+// Ziele außerhalb der Eurostat-Regionen. Die Türkei nennt Übernachtungen je Monat, Hawaii die Zahl der
+// Gäste, die an einem durchschnittlichen Tag da sind. Sie zählen nicht für Stufen, Ränge und Vorschläge.
+export const verbindeFern = ({ fernziele, einwohner, flaeche, monatsjahr }) => fernziele.map(({ naechte, anwesend, ...ort }) => {
+  const einw = ort.einwohner ?? einwohner.find(e => e.g === ort.g).n, km2 = flaeche.find(e => e.g === ort.g)?.n;
+  const monate = naechte ?? anwesend.map((n, i) => n * tage(monatsjahr, i));
+  const gaeste = monate.map((n, i) => gaesteJe100(n, einw, tage(monatsjahr, i)));
+  return { ...ort, fern: true, einwohner: einw, naechte: monate.reduce((a, b) => a + b, 0), gaeste, jeKm2: km2 && gaeste.map(w => w * einw / 100 / km2) };
+});
+
 export function quantil(werte, anteil) {
   const s = [...werte].sort((a, b) => a - b), i = (s.length - 1) * anteil, u = Math.floor(i);
   return s[u] + ((s[u + 1] ?? s[u]) - s[u]) * (i - u);
 }
 
-export const kreise = daten => [...daten.values()].filter(e => e.g.length === 5);
+export const kreise = daten => [...daten.values()].filter(e => e.g.length === 5 && !e.fern);
 
 // Grenzen der Stufen aus allen Kreisen und Monaten.
 export const grenzen = (daten, anteile) => {

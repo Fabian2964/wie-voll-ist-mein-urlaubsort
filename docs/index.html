@@ -14,7 +14,7 @@
 <main>
 <header>
   <h1>Wie voll ist mein Urlaubsort?</h1>
-  <p>Sehen Sie für 34 Länder Europas, wann es am Ziel leerer wird und wo es ruhiger ist.</p>
+  <p>Sehen Sie, wann es am Ziel leerer wird und wo es ruhiger ist. Für 34 Länder Europas, die Türkei und Hawaii.</p>
 </header>
 <p id="warnung" class="karte warnung" role="status" hidden>Diese Daten sind älter als vorgesehen. Bitte nutzen Sie das Ergebnis nur als Anhaltspunkt.</p>
 
@@ -58,6 +58,7 @@
       </div>
     </div>
     <svg id="karte" role="img" aria-label="Karte Europas. Jeder Punkt steht für einen Kreis oder eine Region, dunklere Punkte für mehr Gäste je Einwohner. Die Werte stehen auch in der Rangliste."></svg>
+    <p id="kartenhinweis" class="hinweis" hidden>Ihr Ziel liegt außerhalb dieser Karte.</p>
     <p id="tipp" class="tipp" hidden></p>
     <ul id="legende" class="legende" aria-label="Farben der Karte: Gäste je 100 Einwohner"></ul>
   </section>
@@ -139,7 +140,9 @@
   <h3>Wie genau das ist</h3>
   <p>Monatswerte veröffentlicht Eurostat nur für größere Regionen (NUTS 2), Jahreswerte auch für Kreise, Provinzen und Inseln (NUTS 3). Für diese verteilen wir den Jahreswert nach dem Monatsverlauf der größeren Region. Das ist eine Schätzung. An vier Küstenkreisen in Schleswig-Holstein, für die es Juliwerte vom Statistikamt Nord gibt, lag sie 2025 zwischen 15 Prozent zu niedrig und 6 Prozent zu hoch, in zwei Kreisen am Hamburger Rand rund 20 Prozent zu hoch. Einzelne Orte können deutlich vom Wert ihres Kreises abweichen, etwa ein Seebad vom Hinterland.</p>
   <h3>Was fehlt</h3>
-  <p>Gezählt werden Hotels, Pensionen, Ferienunterkünfte und Campingplätze. Kleine private Vermieter und Tagesausflügler, auch von Kreuzfahrtschiffen, sind nicht oder nur teilweise enthalten. Für Tirol meldet die nationale Statistik rund ein Viertel mehr Übernachtungen, für Schleswig-Holstein rund ein Zehntel. Übernachtungen über Online-Plattformen zeigen wir getrennt, weil sie sich mit der amtlichen Statistik überschneiden und nicht addiert werden dürfen. Für Großbritannien, die Türkei und Nordmazedonien gibt es bei Eurostat keine aktuellen Zahlen je Region.</p>
+  <p>Gezählt werden Hotels, Pensionen, Ferienunterkünfte und Campingplätze. Kleine private Vermieter und Tagesausflügler, auch von Kreuzfahrtschiffen, sind nicht oder nur teilweise enthalten. Für Tirol meldet die nationale Statistik rund ein Viertel mehr Übernachtungen, für Schleswig-Holstein rund ein Zehntel. Übernachtungen über Online-Plattformen zeigen wir getrennt, weil sie sich mit der amtlichen Statistik überschneiden und nicht addiert werden dürfen. Für Großbritannien und Nordmazedonien gibt es bei Eurostat keine aktuellen Zahlen je Region.</p>
+  <h3>Ziele außerhalb Europas</h3>
+  <p>Für acht türkische Provinzen nutzen wir die Monatszahlen des Tourismusministeriums, für vier Inselgebiete Hawaiis die des Wirtschaftsministeriums. Hawaii zählt alle anwesenden Besucher, auch bei Freunden oder in privaten Wohnungen. Deshalb sind die Zahlen nur ungefähr mit Europa vergleichbar. Diese Ziele zählen nicht für Stufen und Rangliste. Klimadaten fehlen, deshalb schlagen wir dort keinen anderen Monat nach Wärme vor. Zu Ägypten, Tunesien, Thailand und vielen weiteren Ländern haben wir keine passenden Monatszahlen je Urlaubsregion gefunden.</p>
   <h3>Stufen</h3>
   <p id="stufentext"></p>
   <p id="stadttext"></p>
