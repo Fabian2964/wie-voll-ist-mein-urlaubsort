@@ -144,6 +144,9 @@ test("zeigt Ziele außerhalb Europas", async ({ page }) => {
   await expect(page.locator("#alternativen li")).toHaveCount(5);
   await page.goto("/#USMAU-12");
   await expect(page.locator("#gebiet")).toContainText("Hawaii, USA");
+  await expect(page.locator("#monatstipp")).toContainText("Grad (Kahului)");
+  await page.goto("/#AT335-2");
+  await expect(page.locator("#monatstipp")).toContainText("Schneelage");
   await page.getByRole("button", { name: "Kreta" }).click();
   await expect(page.locator("#kartenhinweis")).toBeHidden();
   await expect(page.locator("#wo")).toHaveText("Ruhiger in der Nähe");

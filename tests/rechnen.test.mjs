@@ -177,6 +177,7 @@ test("Fernziele stimmen mit den Jahreswerten der Quellen überein", () => {
   const jahr = { TR611: 111340634, TR323: 24669490, TR321: 7104919, TR310: 8407203, TR100: 40105289, TR714: 4105898, TR221: 3411872, TR222: 1902893 };
   for (const [g, soll] of Object.entries(jahr)) assert.equal(summe(liste.find(e => e.g === g).naechte), soll, g);
   for (const e of liste) assert.equal((e.naechte ?? e.anwesend).filter(n => n > 0).length, 12, e.name);
+  assert.ok(liste.every(e => e.hoechst.length === 12 && e.messort));
   // Hawaii: Jahresmittel laut Pressemitteilung für Dezember 2025, dort nachträglich leicht berichtigt.
   const mittel = g => summe(liste.find(e => e.g === g).anwesend.map((n, i) => n * tage(2025, i))) / 365;
   for (const [g, soll] of [["USOAH", 108400], ["USMAU", 53643 + 412 + 437], ["USKAU", 28534], ["USBIG", 36104]]) nah(mittel(g) / soll, 1, 0.005);
@@ -186,4 +187,8 @@ test("nennt ohne Klimadaten den leersten Nachbarmonat, auch über den Jahreswech
   const ort = { gaeste: monate(9, 5, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10) };
   assert.deepEqual(ruhigerNachbar(ort, 11, { leerer: 0.8 }), { monat: 1, gaeste: 5 });
   assert.equal(ruhigerNachbar(ort, 7, { leerer: 0.8 }), null);
+  // In der Skisaison nur Nachbarmonate innerhalb der Saison: Der leere November zählt im Dezember nicht.
+  const ski = { waerme: klima, gaeste: monate(9, 20, 12, 2, 2, 5, 9, 9, 5, 3, 1, 9) };
+  assert.deepEqual(ruhigerNachbar(ski, 1, { leerer: 0.8 }), { monat: 0, gaeste: 9 });
+  assert.equal(ruhigerNachbar(ski, 11, { leerer: 0.8 }), null);
 });

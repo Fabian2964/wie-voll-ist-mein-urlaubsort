@@ -1,5 +1,5 @@
 import { standText, ueberfaellig, zuAlt } from "./aktuell.js";
-import { alternativen, bessererMonat, findeZiele, gaesteZwischen, grenzen, grenzenKm2, kommendeFerien, kreise, ohneAkzente, ruhigerNachbar, stufe, stufeVon, suche, verbinde, verbindeFern, vollerAls } from "./rechnen.js";
+import { alternativen, bessererMonat, findeZiele, gaesteZwischen, grenzen, grenzenKm2, kommendeFerien, kreise, ohneAkzente, ruhigerNachbar, skisaison, stufe, stufeVon, suche, verbinde, verbindeFern, vollerAls } from "./rechnen.js";
 
 const $ = id => document.getElementById(id);
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
@@ -10,6 +10,7 @@ const AUSSCHNITT = { x: 6, y: 20, breite: 814, hoehe: 866 };
 const MERKLISTE = 5;
 const FERN = {
   tuerkei: "Amtliche Monatswerte für die ganze Provinz.",
+  neuseeland: "Amtliche Monatswerte für den ganzen Bezirk.",
   hawaii: "Hawaii zählt alle Besucher, auch in Privatunterkünften. Die Werte liegen deshalb etwas höher als nach europäischer Zählung.",
 };
 const SVG = "http://www.w3.org/2000/svg";
@@ -168,8 +169,11 @@ function zeile(e, unter) {
   return punkt;
 }
 
+const wetter = (ort, jetzt, dann) => ort.hoechst ? `Tagsüber sind es dort im Mittel ${ganz(ort.hoechst[dann])} statt ${ganz(ort.hoechst[jetzt])} Grad (${ort.messort}).`
+  : ort.waerme ? (ort.meer || ort.stadt ? "" : "Wer Ski fahren will, prüft bitte vorher die Schneelage.") : "Klimadaten fehlen uns hier, bitte prüfen Sie das Wetter.";
+
 function zeigeVorschlaege(ort) {
-  const { monat } = zustand, wert = ort.gaeste[monat], b = ort.fern ? ruhigerNachbar(ort, monat, regeln) : bessererMonat(ort, monat, regeln), ziel = $("monatstipp");
+  const { monat } = zustand, wert = ort.gaeste[monat], nachbar = !ort.waerme || skisaison(monat), b = nachbar ? ruhigerNachbar(ort, monat, regeln) : bessererMonat(ort, monat, regeln), ziel = $("monatstipp");
   if (b) {
     const weniger = Math.round((1 - b.gaeste / wert) * 100), tausch = element("div", undefined, "tausch");
     for (const [name, w, klasse] of [[MONATE[monat], wert, ""], [MONATE[b.monat], b.gaeste, "gut"]]) {
@@ -180,11 +184,10 @@ function zeigeVorschlaege(ort) {
     const knopf = element("button", `${MONATE[b.monat]} ansehen`, "knopf");
     knopf.type = "button";
     knopf.addEventListener("click", () => { zustand.monat = b.monat; zeige(); });
-    ziel.replaceChildren(element("p", ort.fern ? `Der ruhigste Monat rund um den ${MONATE[monat]} ist der ${MONATE[b.monat]}, mit ${weniger} Prozent weniger Gästen. Klimadaten fehlen uns hier, bitte prüfen Sie das Wetter.` : `Im ${MONATE[b.monat]} sind ${weniger} Prozent weniger Gäste da, ${b.kuehler ? "es ist aber spürbar kühler. Ähnlich warm und deutlich leerer ist kein Monat" : "bei ähnlicher Wärme"}.`), tausch, knopf);
+    ziel.replaceChildren(element("p", nachbar ? `Der ruhigste Monat rund um den ${MONATE[monat]} ist der ${MONATE[b.monat]}, mit ${weniger} Prozent weniger Gästen. ${wetter(ort, monat, b.monat)}` : `Im ${MONATE[b.monat]} sind ${weniger} Prozent weniger Gäste da, ${b.kuehler ? "es ist aber spürbar kühler. Ähnlich warm und deutlich leerer ist kein Monat" : "bei ähnlicher Wärme"}.`), tausch, knopf);
   } else {
     const ruhigster = ort.gaeste.indexOf(Math.min(...ort.gaeste));
-    const grund = ort.fern ? `Rund um den ${MONATE[monat]} ist hier kein Monat deutlich leerer.` : !ort.waerme ? "Für dieses Ziel fehlen Klimadaten, deshalb vergleichen wir die Monate nicht."
-      : monat < 3 || monat > 9 ? "Im Winter entscheidet oft der Schnee. Dazu haben wir keine Daten und schlagen deshalb keinen anderen Monat vor."
+    const grund = nachbar && ort.waerme ? `Von Dezember bis März ist hier kein direkter Nachbarmonat deutlich leerer als der ${MONATE[monat]}.` : nachbar ? `Rund um den ${MONATE[monat]} ist hier kein Monat deutlich leerer.` : monat === 10 ? "Im November ist an vielen Orten Pause zwischen Sommer und Winter. Deshalb schlagen wir keinen anderen Monat vor."
         : `Kein ähnlich warmer Monat ist hier deutlich leerer als der ${MONATE[monat]}.`;
     ziel.replaceChildren(element("p", grund), element("p", ruhigster === monat ? `Der ${MONATE[monat]} ist hier der ruhigste Monat.` : `Am ruhigsten ist es im ${MONATE[ruhigster]} mit einem Wert von ${zahl(ort.gaeste[ruhigster])}.`, "grau leer"));
   }
@@ -363,7 +366,7 @@ function zeigeTexte(quellen, werte) {
   $("stufentext").textContent = `Die Stufen vergleichen alle ${ganz(kreise(daten).length)} Gebiete und alle zwölf Monate miteinander. Belebt beginnt über ${p[0]} Prozent aller Werte, viel los über ${p[1]}, voll über ${p[2]} und sehr voll über ${p[3]} Prozent. Sie sagen nichts darüber, ob ein Ort Gäste gut verkraftet.`;
   $("stadttext").textContent = `Bei Großstädten vergleichen wir zusätzlich die Gäste je Quadratkilometer, nach denselben Anteilen. Es gilt die höhere Stufe.`;
   $("findmethode").textContent = `„Noch kein Ziel?“ nutzt dieselben Daten. Warm heißt: Kühlgradtage minus Heizgradtage ergeben mindestens ${zahl(w.warm)} Grad je Tag, wie im Sommer am Mittelmeer. Mild reicht bis ${zahl(w.mild)}, darunter ist es kühl. Je Region erscheint höchstens ein Ziel.`;
-  $("vorschlagstext").textContent = `Ähnliches Klima heißt: Heiz- und Kühlgradtage weichen im Mittel um höchstens ${zahl(w.waermeOrt)} Grad je Tag ab, zwischen zwei Monaten um höchstens ${zahl(w.waermeMonat)}. Das ist ein grobes Maß für die Wärme, keine Wettervorhersage. Wir schlagen nur Gegenden mit mindestens ${zahl(w.mindestNaechte)} Übernachtungen je Einwohner im Jahr vor, höchstens ${ganz(w.umkreis)} Kilometer entfernt und nach Entfernung sortiert. Ob ein Ort zu Ihnen passt, etwa mit Strand oder Bergen, prüfen Sie bitte selbst.`;
+  $("vorschlagstext").textContent = `Ähnliches Klima heißt: Heiz- und Kühlgradtage weichen im Mittel um höchstens ${zahl(w.waermeOrt)} Grad je Tag ab, zwischen zwei Monaten um höchstens ${zahl(w.waermeMonat)}. Das ist ein grobes Maß für die Wärme, keine Wettervorhersage. Von Dezember bis März vergleichen wir nur mit den Nachbarmonaten innerhalb dieser Zeit, denn zur Schneelage haben wir keine Daten. Wir schlagen nur Gegenden mit mindestens ${zahl(w.mindestNaechte)} Übernachtungen je Einwohner im Jahr vor, höchstens ${ganz(w.umkreis)} Kilometer entfernt und nach Entfernung sortiert. Ob ein Ort zu Ihnen passt, etwa mit Strand oder Bergen, prüfen Sie bitte selbst.`;
 }
 
 try {

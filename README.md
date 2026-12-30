@@ -44,12 +44,12 @@ Bei einem neuen Berichtsjahr überspringt ein Test die Vergleichswerte für 2025
 
 ## Fernziele pflegen
 
-`docs/daten/fernziele.json` ist von Hand gepflegt: acht türkische Provinzen (Übernachtungen je Monat, Blatt „İl“ der [Monatsbulletins](https://yigm.ktb.gov.tr/TR-394169/2025.html)) und vier Inselgebiete Hawaiis („average daily census“ aus den Pressemitteilungen des [DBEDT](https://dbedt.hawaii.gov/visitor/)). Einwohner und Flächen der Provinzen kommen von Eurostat. Ein neues Jahr immer für alle Ziele zugleich eintragen, dann den Stand in `quellen.json` und die Vergleichswerte im Test. Beide Stellen nennen keine freie Lizenz im engeren Sinn. Fabian hat die Nutzung mit Quellenangabe am 30.12.2026 freigegeben, vermerkt als `lizenz.freigabe` in `quellen.json`.
+`docs/daten/fernziele.json` ist von Hand gepflegt: acht türkische Provinzen (Übernachtungen je Monat, Blatt „İl“ der [Monatsbulletins](https://yigm.ktb.gov.tr/TR-394169/2025.html)) , fünf Gebiete Neuseelands (`ADP_All_Measures.csv` des [MBIE](https://teic.mbie.govt.nz/teiccategories/datareleases/adp/), Property „Total“, Measure „Total guest nights“) und vier Inselgebiete Hawaiis („average daily census“ aus den Pressemitteilungen des [DBEDT](https://dbedt.hawaii.gov/visitor/)). Einwohner und Flächen der Provinzen kommen von Eurostat. Ein neues Jahr immer für alle Ziele zugleich eintragen, dann den Stand in `quellen.json` und die Vergleichswerte im Test. Die Temperaturen sind mittlere Tageshöchstwerte 1991 bis 2020 aus Wikipedia. Türkei und Hawaii nennen keine freie Lizenz im engeren Sinn. Fabian hat die Nutzung mit Quellenangabe am 30.12.2026 freigegeben, vermerkt als `lizenz.freigabe` in `quellen.json`.
 
 ## Später
 
 - Kurtaxen, Eintritt und Regeln einzelner Städte
-- Schneelage für den Winterurlaub
+- Schneelage für den Winterurlaub (bisher nur der leerere Nachbarmonat von Dezember bis März)
 - Verknüpfung mit dem Urlaubsländer-Check
 
 ## Veröffentlichen

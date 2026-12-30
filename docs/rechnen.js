@@ -27,7 +27,7 @@ export function verbinde({ gebiete, monat, jahr, einwohner, klima, plattformen, 
   return ergebnis;
 }
 
-// Ziele außerhalb der Eurostat-Regionen. Die Türkei nennt Übernachtungen je Monat, Hawaii die Zahl der
+// Ziele außerhalb der Eurostat-Regionen. Türkei und Neuseeland nennen Übernachtungen je Monat, Hawaii die Zahl der
 // Gäste, die an einem durchschnittlichen Tag da sind. Sie zählen nicht für Stufen, Ränge und Vorschläge.
 export const verbindeFern = ({ fernziele, einwohner, flaeche, monatsjahr }) => fernziele.map(({ naechte, anwesend, ...ort }) => {
   const einw = ort.einwohner ?? einwohner.find(e => e.g === ort.g).n, km2 = flaeche.find(e => e.g === ort.g)?.n;
@@ -84,9 +84,12 @@ export function bessererMonat(ort, monat, { waermeMonat, leerer }) {
   return naechster ? { ...naechster, kuehler: true } : null;
 }
 
-// Ohne Klimadaten: der leerste Monat höchstens zwei Monate vor oder nach dem gewählten.
+// Wo der Wärmevergleich nicht hilft: der leerste Monat kurz vor oder nach dem gewählten. Ohne Klimadaten
+// bis zu zwei Monate, in der Skisaison von Dezember bis März nur ein Monat innerhalb der Saison.
+export const skisaison = m => m === 11 || m <= 2;
 export function ruhigerNachbar(ort, monat, { leerer }) {
-  const bester = [-2, -1, 1, 2].map(d => (monat + d + 12) % 12).map(m => ({ monat: m, gaeste: ort.gaeste[m] })).sort((a, b) => a.gaeste - b.gaeste)[0];
+  const winter = ort.waerme && skisaison(monat);
+  const bester = (winter ? [-1, 1] : [-2, -1, 1, 2]).map(d => (monat + d + 12) % 12).filter(m => !winter || skisaison(m)).map(m => ({ monat: m, gaeste: ort.gaeste[m] })).sort((a, b) => a.gaeste - b.gaeste)[0];
   return bester.gaeste <= ort.gaeste[monat] * leerer ? bester : null;
 }
 
